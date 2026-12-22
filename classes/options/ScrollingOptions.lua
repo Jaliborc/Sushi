@@ -1,0 +1,60 @@
+--[[
+Copyright 2008-2026 João Cardoso
+Sushi is distributed under the terms of the GNU General Public License (or the Lesser GPL).
+This file is part of Sushi.
+
+Sushi is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Sushi is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with Sushi. If not, see <http://www.gnu.org/licenses/>.
+--]]
+
+local Lib = LibStub('Sushi-3.3')
+local Scroll = Lib.Scroll:NewSushi('ScrollingOptions', 1, 'Frame')
+if not Scroll then return end
+
+
+--[[ Construct ]]--
+
+function Scroll:New(category, subcategory)
+	assert(category, 'First parameter to `ScrollingOptions:New` is not optional')
+	return self:CreatePanel(category, subcategory, function(f)
+		f.Title = Lib.Header(f, '', GameFontHighlightHuge, 6)
+		f.Title:SetPoint('TOPRIGHT', -17, -22)
+		f.Title:SetPoint('TOPLEFT', 7, -22)
+
+		f.Area:SetPoint('BOTTOMRIGHT', -f.Gutter, -2)
+		f.Area:SetPoint('TOPLEFT', f.Title, 'BOTTOMLEFT', 0,-6)
+		f.Area.ScrollBar:SetPoint('BOTTOMLEFT', f.Area, 'BOTTOMRIGHT', 6, 13)
+		f.Area.ScrollBar:SetPoint('TOPLEFT', f.Area, 'TOPRIGHT', 6, -8)
+
+		f:SetAllPoints()
+	end)
+end
+
+
+--[[ API ]]--
+
+function Scroll:SetTitle(title)
+	self.Title:SetText(title or '')
+end
+
+function Scroll:GetTitle()
+	return self.Title:GetText()
+end
+
+
+--[[ Properties ]]--
+
+local Options = Lib.OptionsGroup
+Scroll.CreatePanel, Scroll.Open, Scroll.GetCategory = Options.CreatePanel, Options.Open, Options.GetCategory
+Scroll.FitBackdrop = nop
+Scroll.Gutter = 22

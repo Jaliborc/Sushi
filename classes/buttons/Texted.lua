@@ -17,7 +17,7 @@ You should have received a copy of the GNU General Public License
 along with Sushi. If not, see <http://www.gnu.org/licenses/>.
 --]]
 
-local Texted = LibStub('Sushi-3.2').Clickable:NewSushi('TextedClickable', 1)
+local Texted = LibStub('Sushi-3.3').Clickable:NewSushi('TextedClickable', 1)
 if not Texted then return end
 
 
@@ -62,7 +62,7 @@ end
 
 --[[ Properties ]]--
 
+Texted.MinWidth, Texted.WidthOff = 0, 0
 Texted.HighlightFont = 'GameFontHighlight'
 Texted.DisableFont = 'GameFontDisable'
 Texted.NormalFont = 'GameFontNormal'
-Texted.MinWidth = 0

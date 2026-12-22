@@ -17,8 +17,8 @@ You should have received a copy of the GNU General Public License
 along with Sushi. If not, see <http://www.gnu.org/licenses/>.
 --]]
 
-local Lib = LibStub('Sushi-3.2')
-local Group = Lib.Callable:NewSushi('Group', 3, 'Frame')
+local Lib = LibStub('Sushi-3.3')
+local Group = Lib.Canvas:NewSushi('Group', 1, 'Frame')
 if not Group then return end
 
 
@@ -29,19 +29,20 @@ function Group:Construct()
 	f:SetScript('OnSizeChanged', f.OnSizeChanged)
 	f:SetScript('OnHide', f.ReleaseChildren)
 	f:SetScript('OnShow', f.UpdateChildren)
-	f.Children = {}
+	f.Children, f.Metrics = {}, {}
+	f.Content, f.Area = f,f
 	return f
 end
 
 function Group:New(parent, children)
 	local f = self:Super(Group):New(parent)
 	f:SetSize(self.Size, self.Size)
+	f:SetCall('OnResize', f.Layout)
 	f:SetChildren(children)
 	return f
 end
 
 function Group:Reset()
-	self:SetBackdrop(nil)
 	self:ReleaseChildren()
 	self:Super(Group):Reset()
 end
@@ -50,10 +51,8 @@ end
 --[[ Events ]]--
 
 function Group:OnSizeChanged()
-	if self.limit ~= self:GetLimit() then
+	if self:CanLayout() then
 		self:Layout()
-	elseif self:CanLayout() then
-		self:FireCalls('OnResize')
 	end
 end
 
@@ -69,7 +68,7 @@ function Group:UpdateChildren(force)
 	if self:CanLayout() or force then
 		self:ReleaseChildren()
 		self:FireCalls('OnChildren')
-		self:Layout()
+		self:Layout(force)
 	end
 end
 
@@ -79,18 +78,17 @@ function Group:Add(object, ...)
 
 	if kind == 'string' then
 		local class = Lib[object]
-		assert(class, 'Sushi-3.2 class `' .. object .. '` was not found.')
-		assert(type(class) == 'table', 'Sushi-3.2 class name `' .. object .. '` is a reserved keyword')
-		object = class(self, ...)
+		assert(class, 'Sushi-3.3 class `' .. object .. '` was not found.')
+		assert(type(class) == 'table', 'Sushi-3.3 class name `' .. object .. '` is a reserved keyword')
+		object = class(self.Content, ...)
 	elseif kind == 'function' then
-		object = object(self, ...)
+		object = object(self.Content, ...)
 	elseif object.SetParent then
-		object:SetParent(self)
+		object:SetParent(self.Content)
 	end
-
+	
 	if object.SetCall then
 		object:SetCall('OnUpdate', function() self:Update(); self:FireCalls('OnUpdate') end)
-		object:SetCall('OnResize', function() self:Layout() end)
 	end
 
 	tinsert(self.Children, object)
@@ -108,6 +106,7 @@ function Group:ReleaseChildren()
 		end
 	end
 
+	wipe(self.Metrics)
 	wipe(self.Children)
 end
 
@@ -123,63 +122,170 @@ end
 --[[ Layout ]]--
 
 function Group:Layout(force)
-	if self:CanLayout() or force then
-		self.limit = self:GetLimit()
-	else
-		return
+	if not self.layouting and (force or self:CanLayout()) then
+		self.layouting = true
+		local ok, err = pcall(self.LayoutChildren, self)
+		self.layouting = nil
+		if not ok then
+			error(err, 0)
+		end
 	end
+end
 
-	local w, h, x, y = 0, 0, 0, 0
-	local function breakLine()
-		y = y + h
-		w = max(w, x)
-		h, x = 0, 0
-	end
+function Group:LayoutChildren()
+	self.limit = self:GetLimit()
 
-	for i, child in self:IterateChildren() do
-		if child ~= self.Break then
-			local top, left = child.top or 0, child.left or 0
-			local bottom, right = child.bottom or 0, child.right or 0
-			local width, height = child:GetSize()
+	local orientation, resizing, wrap = self:GetFlow()
+	local setWidth = orientation == 'HORIZONTAL' and 'SetWidth' or 'SetHeight'
+	local setHeight = orientation == 'HORIZONTAL' and 'SetHeight' or 'SetWidth'
 
-			if child.centered then
-				if self:GetResizing() == 'HORIZONTAL' then
-					top = (self:GetHeight() - child:GetHeight()) / 2
-				else
-					left = (self:GetWidth() - child:GetWidth()) / 2
+	local areaWidth, areaHeight = self.Area:GetSize()
+	local maxWidth, maxHeight = self:Orient(areaWidth, areaHeight)
+
+	local separate = self.Content ~= self.Area
+	local fixedHeight = separate or resizing == orientation or not resizing
+	local fixedWidth = separate or resizing ~= 'BOTH' and resizing ~= orientation
+	local allocateHeight = fixedHeight and not wrap and not self.limit
+
+	local line, rowWidth, rowHeight = {}, 0, 0
+	local totalWidth, totalHeight = 0, 0
+
+	local function breakline(last)
+		if #line == 0 then return end
+
+		local heightForRow = last and totalHeight == 0 and fixedHeight and max(rowHeight, maxHeight) or rowHeight
+		local rowX = 0
+
+		for _, item in ipairs(line) do
+			local child = item.child
+			if item.fill then
+				local _, before = self:Orient(child:GetSize())
+				child[setHeight](child, max(item.minimum, heightForRow * item.fill - item.top - item.bottom))
+				local _, after = self:Orient(child:GetSize())
+				if before ~= after and child.FireCalls then
+					child:FireCalls('OnResize')
 				end
 			end
 
-			width, height = self:Orient(width + left + right, height + top + bottom)
-			top, left = self:Orient(top, left)
+			local width, height = child:GetSize()
+			local w, h = self:Orient(width, height)
+			local top = item.top + (item.center and (heightForRow - h) / 2 - item.bottom or 0)
+			local x, y = self:Orient(rowX + item.left, totalHeight + top)
 
-			if self.limit and (x + width) > self.limit then
-	 			breakLine()
-	 		end
-
-			local a,b = self:Orient(x + left, y + top)
 			child:ClearAllPoints()
-			child:SetPoint('TOPLEFT', a, -b)
+			child:SetPoint('TOPLEFT', x, -y)
 
-			h = max(h, height)
-			x = x + width
-		else
-			breakLine()
+			rowX = rowX + w + item.left + item.right
+			rowHeight = max(rowHeight, h + top + item.bottom)
+			
+			local metrics = self.Metrics[child]
+			metrics.width, metrics.height = width, height
 		end
+
+		totalWidth, totalHeight = max(totalWidth, rowX), totalHeight + rowHeight
+		rowWidth, rowHeight = 0, 0
+		wipe(line)
 	end
 
-	x, y = self:Orient(max(x, w), y + h)
-	if self:GetResizing() == 'HORIZONTAL' then
-		self:SetSize(x, max(y, self:GetHeight()))
-		self:FireCalls('OnResize')
-	elseif self:GetResizing() == 'VERTICAL' then
-		self:SetSize(max(x, self:GetWidth()), y)
-		self:FireCalls('OnResize')
+	for _, child in self:IterateChildren() do
+		if child == self.Break then
+			breakline(false)
+		elseif not child.absolute then
+			local left, top = self:Orient(child.left or 0, child.top or 0)
+			local right, bottom = self:Orient(child.right or 0, child.bottom or 0)
+			local widthFill, heightFill = self:Orient(child.width, child.height)
+			local centerX, centerY = self:Orient(child.centered or child.centerX, child.centerY)
+			local width, height = child:GetSize()
+
+			local metrics = self.Metrics[child]
+			if not metrics then
+				metrics = {minWidth = width, minHeight = height}
+				self.Metrics[child] = metrics
+			else
+				if width ~= metrics.width then
+					metrics.minWidth = width
+				end
+				if height ~= metrics.height then
+					metrics.minHeight = height
+				end
+			end
+			local minWidth, minHeight = self:Orient(metrics.minWidth, metrics.minHeight)
+
+			if child.CanLayout then
+				local resizing = child:GetResizing()
+				local sized = child.Content == child.Area
+				local childFixedWidth, childFixedHeight = self:Orient(
+					not sized or resizing == 'VERTICAL',
+					not sized or resizing == 'HORIZONTAL')
+
+				minWidth = widthFill and childFixedWidth and fixedWidth and 1 or minWidth
+				minHeight = heightFill and childFixedHeight and allocateHeight and 1 or minHeight
+			end
+
+			if widthFill then
+				child[setWidth](child, fixedWidth and max(minWidth, widthFill * maxWidth - left - right) or minWidth)
+			end
+
+			if heightFill and allocateHeight then
+				child[setHeight](child, max(minHeight, heightFill * maxHeight - top - bottom))
+			end
+
+			local w, h = child:GetSize()
+			if child.FireCalls and (widthFill or heightFill and allocateHeight) and (w ~= width or h ~= height) then
+				child:FireCalls('OnResize')
+				w, h = child:GetSize()
+			end
+
+			w, h = self:Orient(w, h)
+			minHeight = heightFill and minHeight or h
+			left = left + (centerX and (maxWidth - w) / 2 - right or 0)
+
+			local occupiedWidth = w + left + right
+			if (wrap and #line >= wrap) or (not wrap and self.limit and rowWidth + occupiedWidth > self.limit) then
+				breakline(false)
+			end
+
+			tinsert(line, {
+				minimum = minHeight, fill = heightFill, center = centerY,
+				left = left, right = right,
+				top = top, bottom = bottom,
+				child = child,
+			})
+
+			rowWidth, rowHeight = rowWidth + occupiedWidth, max(rowHeight, minHeight + top + bottom)
+		end
+	end
+	breakline(true)
+
+	local width, height = self:Orient(totalWidth, totalHeight)
+	if resizing == 'HORIZONTAL' then
+		self.Content:SetSize(width, self.height and not separate and areaHeight or max(height, areaHeight))
+	elseif resizing == 'VERTICAL' then
+		self.Content:SetSize(self.width and not separate and areaWidth or max(width, areaWidth), height)
+	elseif resizing == 'BOTH' then
+		self.Content:SetSize(width, height)
 	end
 end
 
 function Group:CanLayout()
 	return self:GetCalls('OnChildren') and self:IsVisible()
+end
+
+
+--[[ Flow ]]--
+
+function Group:SetFlow(orientation, resizing, wrap)
+	self.orientation, self.resizing, self.wrap = orientation, resizing, wrap
+	self:Layout()
+end
+
+function Group:GetFlow()
+	return self.orientation, self.resizing, self.wrap
+end
+
+function Group:GetLimit()
+	local resizing = self:GetResizing()
+	return resizing ~= 'BOTH' and resizing ~= self:GetOrientation() and self:Orient(self.Area:GetSize())
 end
 
 
@@ -213,40 +319,16 @@ function Group:GetResizing()
 	return self.resizing
 end
 
-function Group:GetLimit()
-	return self:GetResizing() ~= self:GetOrientation() and self:Orient(self:GetSize())
+
+--[[ Wrapping ]]--
+
+function Group:SetWrap(count)
+	self.wrap = count
+	self:Layout()
 end
 
-
---[[ Backdrop ]]--
-
-function Group:SetBackdrop(template)
-	if self.pool then
-		self.pool:Release(self.bg)
-	end
-
-	if template and template ~= 'NONE' then -- backwards compatibility
-		local template = self.Backdrops[template] or template -- backwards compatibility
-		local pool = self.Pools[template] or CreateFramePool('Frame', UIParent, template)
-		local bg = pool:Acquire()
-		bg:SetParent(self)
-		bg:SetFrameLevel(self:GetFrameLevel())
-		bg:SetPoint('BOTTOMRIGHT', 0, -10)
-		bg:SetPoint('TOPLEFT', 0, 10)
-		bg:EnableMouse(true)
-		bg:Show()
-
-		self.pool, self.bg = pool, bg
-		self.Pools[template] = pool
-	else
-		self.pool, self.bg = nil
-	end
-
-	self.backdrop = template
-end
-
-function Group:GetBackdrop()
-	return self.backdrop
+function Group:GetWrap()
+	return self.wrap
 end
 
 
@@ -254,8 +336,5 @@ end
 
 Group.orientation, Group.resizing = 'VERTICAL', 'VERTICAL'
 Group.Update = Group.UpdateChildren
-Group.Pools, Group.Break = {}, {}
+Group.Break = {}
 Group.Size = 200
-Group.Backdrops = { -- backwards compatibility
-	DIALOG  = 'DialogBorderDarkTemplate',
-	TOOLTIP = 'TooltipBackdropTemplate'}

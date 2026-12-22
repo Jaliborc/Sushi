@@ -17,11 +17,8 @@ You should have received a copy of the GNU General Public License
 along with Sushi. If not, see <http://www.gnu.org/licenses/>.
 --]]
 
-local Popup, old = LibStub('Sushi-3.2').Group:NewSushi('Popup', 12)
+local Popup, old = LibStub('Sushi-3.3').Group:NewSushi('Popup', 1)
 if not Popup then return end
-Popup.Active = Popup.Active or {}
-Popup.Size = 420
-Popup.Max = 6
 
 local Magnifier = (WOW_PROJECT_ID == WOW_PROJECT_MAINLINE or WOW_PROJECT_ID == 18) and 'communities-icon-searchmagnifyingglass' or 'shop-games-magnifyingglass'
 local Locale, Go2Browser = GetLocale()
@@ -48,23 +45,6 @@ else
     Go2Browser = 'Copy this url into your browser'
 end
 
-local function lastPopup()
-	if StaticPopup_DisplayedFrames then
-		return StaticPopup_DisplayedFrames[#StaticPopup_DisplayedFrames]
-	end
-
-	local i = 0
-	while true do --> thanks blizz, very simple and efficient, great change making everything local
-		local k = i+1
-		local frame = _G['StaticPopup'..k]
-		if not frame or not frame:IsShown() then
-			return _G['StaticPopup'..i]
-		end
-
-		i = k
-	end
-end
-
 
 --[[ Manage ]]--
 
@@ -83,7 +63,7 @@ end
 
 function Popup:Organize()
 	for i, f in self:IterateActive() do
-		local anchor = i == 1 and lastPopup() or self.Active[i-1]
+		local anchor = i == 1 and self:LastNative() or self.Active[i-1]
 		if anchor then
 			f:SetPoint('TOP', anchor, 'BOTTOM', 0, -15)
 		else
@@ -104,21 +84,36 @@ function Popup:IterateActive()
 	return ipairs(self.Active)
 end
 
+function Popup:LastNative()
+	if StaticPopup_DisplayedFrames then
+		return StaticPopup_DisplayedFrames[#StaticPopup_DisplayedFrames]
+	end
+
+	local i = 0
+	while true do --> thanks blizz, very simple and efficient, great change making everything local
+		local k = i+1
+		local frame = _G['StaticPopup'..k]
+		if not frame or not frame:IsShown() then
+			return _G['StaticPopup'..i]
+		end
+
+		i = k
+	end
+end
+
 
 --[[ Construct ]]--
 
 function Popup:Construct()
 	local f = self:Super(Popup):Construct()
 	f:SetScript('OnKeyDown', f.OnKeyDown)
-
-	local money = CreateFrame('Frame', tostring(f)..'MoneyInput', f, 'MoneyInputFrameTemplate')
-	money.top, money.bottom, money.centered = 0, 6, true
+	f:EnableMouse(true)
 
 	local icon = f:CreateTexture()
 	icon:SetPoint('LEFT', 22,0)
 	icon:SetSize(40,40)
 
-	f.MoneyInput, f.Icon = money, icon
+	f.Icon = icon
 	return f
 end
 
@@ -144,10 +139,11 @@ function Popup:New(input)
 	end
 
 	local f = self:Super(Popup):New(UIParent)
-	f.id, f.edit, f.money, f.sound = id, info.editBox, info.moneyInput or info.money, info.close
-	f.button1, f.button2, f.moneyInput, f.hideOnEscape = info.button1, info.button2, info.moneyInput, f.hideOnEscape
+	f.id, f.edit, f.money, f.item, f.stackCount, f.sound = id, info.editBox, info.moneyInput or info.money, info.item, info.stackCount, info.close
+	f.button1, f.button2, f.moneyInput, f.hideOnEscape, f.canAccept = info.button1, info.button2, info.moneyInput, f.hideOnEscape, info.CanAccept
 	f.text = (info.text or '') .. (not f.moneyInput and f.money and ('|n'..GetMoneyString(f.money, true)) or '')
-	f:SetBackdrop('DialogBorderDarkTemplate')
+
+	f:SetBackdrop{template = 'DialogBorderDarkTemplate', padding = {top = 10, bottom = 10}}
 	f:SetCall('OnAccept', info.OnAccept)
 	f:SetCall('OnCancel', info.OnCancel)
 	f:SetChildren(self.Populate)
@@ -172,20 +168,30 @@ function Popup:Populate()
 		self:Add('Header', self.text, GameFontHighlightLeft):SetJustifyH('CENTER')
 	end
 
+	if self.item then
+		self:AddItem(self.item, tonumber(self.stackCount))
+	end
+
 	if self.edit then
 		self.textInput = self:Add('BoxEdit', nil, self.edit):SetWidth(240):SetKeys{centered = true, top = -6, left = -3, right = -3, bottom = -3}
 															:SetCall('OnInput', function() self:Accept() end)
 	end
 
 	if self.moneyInput then
-		self:Add(self.MoneyInput):Show()
-		MoneyInputFrame_SetCopper(self.MoneyInput, tonumber(self.money) or 0)
+		self.moneyEdit = self:Add('MoneyEdit', tonumber(self.money) or 0):SetKeys{centered = true}
+																		 :SetCall('OnInput', function() self:Accept() end)
+	end
+
+	if self.canAccept then
+		if self.textInput then self.textInput:SetCall('OnText', function() self:UpdateAccepted() end) end
+		if self.moneyEdit then self.moneyEdit:SetCall('OnText', function() self:UpdateAccepted() end) end
 	end
 
 	if self.button1 or self.button2 then
 		local buttons = self:Add('Group', function(group)
 			if self.button1 then
-				group:Add('RedButton', self.button1):SetSize(118, 20):SetCall('OnClick', function() self:Accept() end).right = 0
+				self.accept = group:Add('RedButton', self.button1):SetSize(118, 20):SetCall('OnClick', function() self:Accept() end):SetKeys{right = 0}
+				self:UpdateAccepted()
 			end
 
 			if self.button2 then
@@ -199,9 +205,53 @@ function Popup:Populate()
 	end
 end
 
+function Popup:AddItem(item, count)
+	local id, _, _, _, texture = (GetItemInfoInstant or C_Item.GetItemInfoInstant)(item)
+	local canvas = self:Add('Canvas', nil, 160, 40)
+	canvas.centered = true
+	canvas:Texture([[Interface\QuestFrame\UI-QuestItemNameFrame]], 29, -10, -9, -10)
+	canvas:SetCall('OnEnter', function()
+		local _, link, _, _, _, _, _, _, _, _, price = (GetItemInfo or C_Item.GetItemInfo)(item)
+		if link then
+			GameTooltip:SetOwner(canvas, 'ANCHOR_BOTTOMRIGHT')
+
+			if (price or 0) > 0 and (count or 1) > 1 then
+				GameTooltip:SetHyperlink(link, nil, nil, true)
+				GameTooltip:AddLine(SELL_PRICE .. ': ' .. GetMoneyString(price * count, true), 1, 1, 1)
+				GameTooltip:Show()
+			else
+				GameTooltip:SetHyperlink(link)
+			end
+		end
+	end)
+
+	local calls = canvas.calls
+	local icon = canvas:Texture(texture or 134400, 0, 1, 123, 2)
+	local label = canvas:Text(RETRIEVING_ITEM_INFO, 46, 0, GameFontHighlight, 112, 'LEFT')
+	label:SetPoint('BOTTOMLEFT', canvas, 'BOTTOMLEFT', 46, 0)
+
+	if count ~= nil then
+		local stack = canvas:Text(tostring(count), nil, nil, NumberFontNormal, nil, 'RIGHT')
+		stack:ClearAllPoints()
+		stack:SetPoint('BOTTOMRIGHT', icon, 'BOTTOMRIGHT', -3, 2)
+	end
+
+	if id then
+		Item:CreateFromItemID(id):ContinueOnItemLoad(function()
+			local name, _, quality, _, _, _, _, _, _, texture = (GetItemInfo or C_Item.GetItemInfo)(item)
+			if name and canvas.calls == calls then
+				label:SetText(ITEM_QUALITY_COLORS[quality].hex .. name .. '|r')
+				icon:SetTexture(texture)
+			end
+		end)
+	end
+end
+
+
+--[[ Actions ]]--
+
 function Popup:Accept()
-	self.edit = self.textInput and self.textInput:GetText()
-	self.money = self.moneyInput and MoneyInputFrame_GetCopper(self.MoneyInput) or self.money
+	self.edit, self.money = self:GetInput()
 	self:FireCalls('OnAccept', self.edit or self.money)
 	self:Release()
 end
@@ -216,11 +266,24 @@ function Popup:Release(reason)
 			self:FireCalls('OnCancel', reason)
 		end
 
-		self.MoneyInput:Hide()
 		self:Super(Popup):Release()
 		self:Organize()
 		self:Hide()
 	end
+end
+
+function Popup:UpdateAccepted()
+	if self.accept then
+		local text, money = self:GetInput()
+		local enabled = not self.canAccept or self:canAccept(text or money)
+
+		self.accept:SetEnabled(enabled)
+	end
+end
+
+function Popup:GetInput()
+	return self.textInput and self.textInput:GetText(),
+	       self.moneyEdit and self.moneyEdit:GetCopper() or self.money
 end
 
 
@@ -238,8 +301,14 @@ function Popup:OnKeyDown(key)
 	self:SetPropagateKeyboardInput(true)
 end
 
-if old <= 10 then
+if old == 0 then
 	hooksecurefunc('StaticPopupSpecial_Hide', function() Popup:Organize() end)
 	hooksecurefunc('StaticPopup_OnHide', function() Popup:Organize() end)
 	hooksecurefunc('StaticPopup_Show', function() Popup:Organize() end)
 end
+
+
+--[[ Properties ]]--
+
+Popup.Active = Popup.Active or {}
+Popup.Size, Popup.Max = 420, 6

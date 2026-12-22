@@ -1,41 +1,51 @@
 <Ui>
-  <!-- Core -->
-  <Script file="core\Callable.lua"/>
-  <Script file="core\Tipped.lua"/>
-  <Script file="core\Labeled.lua"/>
+	<!-- Core -->
+	<Script file="core\Callable.lua"/>
+	<Script file="core\Tipped.lua"/>
+	<Script file="core\Labeled.lua"/>
 
-  <!-- Buttons -->
-  <Script file="buttons\Clickable.lua"/>
-  <Script file="buttons\Texted.lua"/>
-  <Script file="buttons\Help.lua"/>
-  <Script file="buttons\Red.lua"/>
-  <Script file="buttons\Gray.lua"/>
-  <Script file="buttons\Header.lua"/>
-  <Script file="buttons\ExpandHeader.lua"/>
+	<!-- Buttons -->
+	<Script file="buttons\Clickable.lua"/>
+	<Script file="buttons\Card.lua"/>
+	<Script file="buttons\Texted.lua"/>
+	<Script file="buttons\Help.lua"/>
+	<Script file="buttons\Red.lua"/>
+	<Script file="buttons\Gray.lua"/>
+	<Script file="buttons\Header.lua"/>
+	<Script file="buttons\ExpandHeader.lua"/>
+	<Script file="buttons\Onyx.lua"/>
 
-  <!-- CheckButtons -->
-  <Script file="checks\Check.lua"/>
-  <Script file="checks\Expand.lua"/>
-  <Script file="checks\Icon.lua"/>
-  <Script file="checks\Color.lua"/>
+	<!-- CheckButtons -->
+	<Script file="checks\Check.lua"/>
+	<Script file="checks\Card.lua"/>
+	<Script file="checks\Expand.lua"/>
+	<Script file="checks\Icon.lua"/>
 
-  <!-- EditBoxes -->
-  <Script file="edits\Editable.lua"/>
-  <Script file="edits\Box.lua"/>
-  <Script file="edits\Dark.lua"/>
+	<!-- EditBoxes -->
+	<Script file="edits\Editable.lua"/>
+	<Script file="edits\Box.lua"/>
+	<Script file="edits\Dark.lua"/>
+	<Script file="edits\Money.lua"/>
 
-  <!-- Misc -->
-  <Script file="misc\Glowbox.lua"/>
-  <Script file="misc\Slider.lua"/>
+	<!-- Misc -->
+	<Script file="misc\Canvas.lua"/>
+	<Script file="misc\Keybinding.lua"/>
+	<Script file="misc\Color.lua"/>
+	<Script file="misc\GlowBox.lua"/>
+	<Script file="misc\Slider.lua"/>
 
-  <!-- Groups -->
-  <Script file="groups\Group.lua"/>
-  <Script file="groups\Popup.lua"/>
-  <Script file="groups\Options.lua"/>
-  <Script file="groups\FauxScroll.lua"/>
+	<!-- Groups -->
+	<Script file="groups\Group.lua"/>
+	<Script file="groups\Scroll.lua"/>
+	<Script file="groups\FauxScroll.lua"/>
+	<Script file="groups\Popup.lua"/>
 
-  <!-- Dropdowns -->
-  <Script file="drops\Button.lua"/>
-  <Script file="drops\Dropdown.lua"/>
-  <Script file="drops\Choice.lua"/>
+	<!-- Dropdowns -->
+	<Script file="drops\Button.lua"/>
+	<Script file="drops\Dropdown.lua"/>
+	<Script file="drops\Choice.lua"/>
+
+	<!-- Options -->
+	<Script file="options\Options.lua"/>
+	<Script file="options\ScrollingOptions.lua"/>
 </Ui>

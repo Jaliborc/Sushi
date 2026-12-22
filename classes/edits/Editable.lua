@@ -17,7 +17,7 @@ You should have received a copy of the GNU General Public License
 along with Sushi. If not, see <http://www.gnu.org/licenses/>.
 --]]
 
-local Editable = LibStub('Sushi-3.2').Labeled:NewSushi('Editable', 1)
+local Editable = LibStub('Sushi-3.3').Labeled:NewSushi('Editable', 1)
 if not Editable then return end
 
 
@@ -28,6 +28,7 @@ function Editable:Construct()
 	f.Label = f:CreateFontString(nil, nil, self.LabelFont)
 	f:SetScript('OnEscapePressed', f.OnEscapePressed)
 	f:SetScript('OnEnterPressed', f.OnEnterPressed)
+	f:HookScript('OnTextChanged', f.OnTextChanged)
 	f:SetFontObject(f.NormalFont)
 	f:SetAltArrowKeyMode(false)
 	f:SetAutoFocus(false)
@@ -51,9 +52,12 @@ end
 
 --[[ Events ]]--
 
+function Editable:OnTextChanged()
+	self:FireCalls('OnText', self:GetText())
+end
+
 function Editable:OnEnterPressed()
 	self:SetValue(self:GetText())
-	self:FireCalls('OnText', self:GetValue())
 	self:FireCalls('OnInput', self:GetValue())
 	self:FireCalls('OnUpdate')
 	self:ClearFocus()

@@ -1,0 +1,118 @@
+--[[
+Copyright 2008-2026 João Cardoso
+Sushi is distributed under the terms of the GNU General Public License (or the Lesser GPL).
+This file is part of Sushi.
+
+Sushi is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Sushi is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with Sushi. If not, see <http://www.gnu.org/licenses/>.
+--]]
+
+local Lib = LibStub('Sushi-3.3')
+local Scroll = Lib.Group:NewSushi('Scroll', 1, 'Frame')
+if not Scroll then return end
+
+
+--[[ Construct ]]--
+
+function Scroll:Construct()
+	local f = self:Super(Scroll):Construct()
+	local scroll = CreateFrame('ScrollFrame', nil, f)
+	scroll:EnableMouseWheel(true)
+	scroll:Show()
+
+	local content = CreateFrame('Frame', nil, scroll)
+	local bar = CreateFrame('EventFrame', nil, scroll, 'MinimalScrollBar')
+	bar:SetPoint('BOTTOMLEFT', scroll, 'BOTTOMRIGHT', 6, 5)
+	bar:SetPoint('TOPLEFT', scroll, 'TOPRIGHT', 6, 0)
+	bar:SetHideIfUnscrollable(true)
+	bar.Track:ClearAllPoints()
+	bar.Track:SetAllPoints(bar)
+	bar.Forward:Hide()
+	bar.Back:Hide()
+
+	scroll.ScrollBar = bar
+	scroll:SetScrollChild(content)
+	scroll:HookScript('OnVerticalScroll', function(_, offset)
+		f:FireCalls('OnScroll', offset)
+	end)
+
+	ScrollUtil.InitScrollFrameWithScrollBar(scroll, bar)
+
+	f.Area, f.Content = scroll, content
+	f:SetScrollStep(30)
+	f:FitBackdrop()
+	return f
+end
+
+function Scroll:Reset()
+	self:Super(Scroll):Reset()
+	self:ScrollTo(0)
+end
+
+
+--[[ Overrides ]]--
+
+function Scroll:SetBackdrop(template)
+	self:Super(Scroll):SetBackdrop(template)
+	self:FitBackdrop()
+end
+
+function Scroll:GetLimit()
+	if self:GetOrientation() == 'HORIZONTAL' then
+		local limit = self:Super(Scroll):GetLimit()
+		return limit and max(0, limit - self.Gutter)
+	end
+end
+
+
+--[[ API ]]--
+
+function Scroll:ScrollTo(value)
+	self.Area:SetVerticalScroll(value)
+end
+
+function Scroll:GetScroll()
+	return self.Area:GetVerticalScroll() or 0
+end
+
+function Scroll:GetScrollRange()
+	return self.Area:GetVerticalScrollRange() or 0
+end
+
+function Scroll:SetScrollStep(step)
+	self.Area:SetPanExtent(step)
+
+	local range = self.Area:GetVerticalScrollRange()
+	if range > 0 then
+		self.Area.ScrollBar:SetPanExtentPercentage(min(step / range, 1))
+	end
+end
+
+function Scroll:GetScrollStep()
+	return self.Area:GetPanExtent()
+end
+
+function Scroll:FitBackdrop()
+	local bg = self.Frames[1]
+	bg = bg and (bg.NineSlice and bg.NineSlice.Center or bg.Bg or bg) or self
+
+	self.Area:ClearAllPoints()
+	self.Area:SetPoint('TOPLEFT', bg, 'TOPLEFT')
+	self.Area:SetPoint('BOTTOMRIGHT', bg, 'BOTTOMRIGHT', -self.Gutter, 0)
+end
+
+
+--[[ Properties ]]--
+
+Scroll.Update = Scroll.UpdateChildren
+Scroll.Gutter = 14

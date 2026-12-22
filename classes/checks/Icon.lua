@@ -17,39 +17,46 @@ You should have received a copy of the GNU General Public License
 along with Sushi. If not, see <http://www.gnu.org/licenses/>.
 --]]
 
-local Icon = LibStub('Sushi-3.2').Check:NewSushi('IconCheck', 1, 'CheckButton')
+local Lib = LibStub('Sushi-3.3')
+local Icon = Lib.Check:NewSushi('IconCheck', 1, 'CheckButton')
 if not Icon then return end
 
 function Icon:Construct()
 	local b = self:Super(Icon):Construct()
-	local icon = b:CreateTexture(nil, 'BACKGROUND')
+	local icon = Lib.Canvas(b)
+	icon:SetFrameLevel(b:GetFrameLevel())
 	icon:SetPoint('LEFT', 2, 2)
-	icon:SetSize(37, 37)
 
 	local normal = b:GetNormalTexture()
 	normal:ClearAllPoints()
-	normal:SetPoint('BOTTOMRIGHT', icon, 10, -10)
 
 	b.Icon = icon
-	b:SetHeight(45)
-	b:GetFontString():SetPoint('LEFT', 52, 1)
 	return b
 end
 
-function Icon:New(parent, icon, text)
+function Icon:New(parent, art, text, width,height)
 	local b = self:Super(Icon):New(parent, text)
-	b:SetIcon(icon)
+	b:SetArt(art, width,height)
 	return b
 end
 
-function Icon:SetIcon(icon)
-	self.Icon:SetTexture(icon)
+function Icon:SetArt(art, width,height)
+	local icon = self.Icon
+	icon:SetArt(art, width,height)
+
+	local w,h = icon:GetSize()
+	local x,y = max(10, 16 - w / 10), max(10, 16 - h / 10)
+	icon:SetPoint('LEFT', 2, y / 2 - 3)
+
+	self.WidthOff = w + x + 5
+	self:GetFontString():SetPoint('LEFT', self.WidthOff, 1)
+	self:GetNormalTexture():SetPoint('BOTTOMRIGHT', icon, x, -y)
+	self:SetSize(max(self.MinWidth, self:GetTextWidth() + self.WidthOff), max(26, h + y - 2))
 end
 
-function Icon:GetIcon()
-	return self.Icon:GetTexture()
+function Icon:GetArt()
+	return self.Icon:GetArt()
 end
 
-Icon.WidthOff = 52
 Icon.bottom = 10
 Icon.top = 2

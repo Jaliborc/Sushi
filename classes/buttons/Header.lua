@@ -17,7 +17,7 @@ You should have received a copy of the GNU General Public License
 along with Sushi. If not, see <http://www.gnu.org/licenses/>.
 --]]
 
-local Header = LibStub('Sushi-3.2').Clickable:NewSushi('Header', 2, 'Button')
+local Header = LibStub('Sushi-3.3').Clickable:NewSushi('Header', 1, 'Button')
 if not Header then return end
 
 
@@ -29,85 +29,63 @@ function Header:Construct()
 	string:SetJustifyH('LEFT')
 	string:SetPoint('TOPLEFT')
 
-	local line = b:CreateTexture()
-	line:SetColorTexture(1,1,1, .2)
-	line:SetPoint('BOTTOMRIGHT')
-	line:SetPoint('BOTTOMLEFT')
-	line:SetHeight(1.2)
-
-	b.Line = line
+	b.Line = b:CreateTexture()
+	b.Line:SetAtlas('Options_HorizontalDivider', true)
+	b:SetScript('OnSizeChanged', b.OnResize)
 	b:SetFontString(string)
 	return b
 end
 
 function Header:New(parent, text, font, underlined)
 	local b = self:Super(Header):New(parent)
+	b:SetCall('OnResize', b.OnResize)
+	b:SetNormalFontObject(font or GameFontNormal)
 	b:SetUnderlined(underlined)
-	b:SetNormalFontObject(font)
 	b:SetJustifyH('LEFT')
+	b:SetWidth(300)
 	b:SetText(text)
-	b:UpdateWidth()
-
-	if parent.SetCall then
-		parent:SetCall('OnResize', function() b:UpdateWidth() end)
-	end
-
 	return b
 end
 
-function Header:OnEnter()
-	self:Super(Header):OnEnter()
-	self:GetFontString():SetText(self:GetText():gsub('|c(' .. strrep('%x', 8) .. ')', function(value)
-		return '|c' .. value:gsub('(%x%x)', function(v)
-			return format('%02x', min(255, tonumber(v, 16) * self:GetHighlightFactor()))
-		end)
-	end))
+
+--[[ Events ]]--
+
+function Header:OnClick(mouse)
+	if self:GetCalls('OnClick') or self:GetCalls('OnInput') then
+		self:Super(Header):OnClick(mouse)
+	end
 end
 
-function Header:OnLeave()
-	self:Super(Header):OnLeave()
-	self:GetFontString():SetText(self:GetText())
+function Header:OnResize()
+	self:GetFontString():SetWidth(self:GetWidth())
+	self:SetHeight(self:GetTextHeight() + (self:IsUnderlined() and 3 or 0))
+	self:GetSize() -- not sure why, but prevents a client sizing bug
 end
 
 
 --[[ API ]]--
 
-function Header:SetWidth(width)
-	self.manual = true
-	self:Super(Header):SetWidth(width)
-	self:UpdateHeight()
-end
-
 function Header:SetText(text)
-	self.text = text
 	self:Super(Header):SetText(text)
-	self:UpdateHeight()
-end
-
-function Header:GetText()
-	return self.text
+	self:OnResize()
 end
 
 function Header:SetNormalFontObject(font)
 	self:Super(Header):SetNormalFontObject(font or GameFontNormal)
-	self:UpdateHeight()
+	self:OnResize()
 end
 
-function Header:SetUnderlined(enable)
-	self.Line:SetShown(enable)
-	self:UpdateHeight()
+function Header:SetUnderlined(offset)
+	local off = tonumber(offset) or 0
+
+	self.Line:SetShown(offset)
+	self.Line:SetPoint('BOTTOMLEFT', off, -off)
+	self.Line:SetPoint('BOTTOMRIGHT', 0, -off)
+	self:OnResize()
 end
 
 function Header:IsUnderlined()
 	return self.Line:IsShown()
-end
-
-function Header:SetHighlightFactor(factor)
-	self.highlight = factor
-end
-
-function Header:GetHighlightFactor()
-	return self.highlight
 end
 
 function Header:SetJustifyH(justify)
@@ -119,25 +97,10 @@ function Header:GetJustifyH()
 end
 
 
---[[ Resize ]]--
-
-function Header:UpdateWidth()
-	if not self.manual and self:GetParent() then
-		self:Super(Header):SetWidth(self:GetParent():GetWidth() - self.left - self.right)
-		self:UpdateHeight()
-	end
-end
-
-function Header:UpdateHeight()
-	self:GetFontString():SetWidth(self:GetWidth())
-	self:SetHeight(self:GetTextHeight() + (self:IsUnderlined() and 3 or 0))
-end
-
-
 --[[ Properties ]]--
 
 Header.SetLabel = Header.SetText
 Header.GetLabel = Header.GetText
 Header.right, Header.left = 12, 12
 Header.top, Header.bottom = 5, 5
-Header.highlight = 1
+Header.width = 1.0
