@@ -1,7 +1,12 @@
 -- Feel free to use this file or copy and adapt any of these examples for your own addons!
 
-local Sushi = LibStub('Sushi-3.3')
 local icons = 'Interface/Icons/'
+local Sushi = LibStub('Sushi-3.3')
+if Sushi.DemoRan then
+	return
+else
+	Sushi.DemoRan = true
+end
 
 -- OptionsGroup registers a page under Settings > AddOns.
 local gallery = Sushi.OptionsGroup('Sushi-3.3')
