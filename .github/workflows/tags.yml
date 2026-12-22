@@ -4,65 +4,60 @@ on:
   push:
     branches:
       - master
-  workflow_dispatch: # This enables manual triggering
+  workflow_dispatch:
 
 jobs:
   tag:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # Fetches all tags and history
+          fetch-depth: 0
 
-      - name: Extract Version
-        id: get_version
+      - name: Check revisions since the last release
+        id: revisions
+        shell: python
         run: |
-          # Find the file
-          FILE_PATH=$(grep -rl "LibStub:NewLibrary" --include="*.lua" . | head -n 1)
+          import os
+          import re
+          import subprocess
 
-          if [ -z "$FILE_PATH" ]; then
-            echo "Error: Could not find LibStub:NewLibrary"
-            exit 1
-          fi
+          def revisions(ref):
+              lines = subprocess.check_output([
+                  'git', 'grep', '-h', '-E', '^[[:space:]]*local .*:(NewLibrary|NewSushi)',
+                  ref, '--', 'Sushi-*.lua', 'classes/*.lua'
+              ], text=True)
+              version, revision = re.search(
+                  r"""LibStub:NewLibrary\(\s*['"]Sushi-([\d.]+)['"]\s*,\s*(\d+)\s*\)""", lines
+              ).groups()
+              classes = re.findall(r""":NewSushi\(\s*['"](\w+)['"]\s*,\s*(\d+)\s*[,)]""", lines)
+              return version, {'LibStub': int(revision), **{name: int(n) for name, n in classes}}
 
-          # The Regex Explanation:
-          # 1. Look for '-' followed by numbers/dots: ([0-9.]+)
-          # 2. Skip the middle man: .*
-          # 3. Look for the comma and the final number: ,[[:space:]]*([0-9.]+)
-          LINE=$(grep "LibStub:NewLibrary" "$FILE_PATH")
-          MAJOR_MINOR=$(echo "$LINE" | sed -E 's/.*-([0-9.]+).*/\1/')
+          last = subprocess.check_output([
+              'git', 'describe', '--tags', '--first-parent', '--abbrev=0', '--match', '[0-9]*'
+          ], text=True).strip()
+          _, previous = revisions(last)
+          version, current = revisions('HEAD')
+          changes = [name for name, revision in current.items() if name not in previous or revision > previous[name]]
+          if changes:
+              print(f"New classes or increased revisions since {last}: {', '.join(changes)}")
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                  print(f'version={version}', file=output)
+          else:
+              print(f'No new classes or increased revisions since {last}. Skipping release.')
 
-          echo "Detected Version: $MAJOR_MINOR"
-          echo "version=$MAJOR_MINOR" >> $GITHUB_OUTPUT
-
-      - name: Find Next Tag
-        id: tag_checker
+      - name: Create and push the next tag
+        if: steps.revisions.outputs.version != ''
+        env:
+          VERSION: ${{ steps.revisions.outputs.version }}
         run: |
-          VERSION="${{ steps.get_version.outputs.version }}"
-          
-          # Initialize
-          FINAL_TAG="$VERSION"
-          COUNTER=1
-
-          # Check for existence and increment if necessary
-          # Note: 'git rev-parse' checks local; 'git ls-remote' checks the server directly
-          while git rev-parse "$FINAL_TAG" >/dev/null 2>&1; do
-            FINAL_TAG="${VERSION}.${COUNTER}"
-            COUNTER=$((COUNTER + 1))
+          tag="$VERSION"
+          counter=1
+          while git show-ref --verify --quiet "refs/tags/$tag"; do
+            tag="$VERSION.$counter"
+            counter=$((counter + 1))
           done
 
-          echo "Found available tag: $FINAL_TAG"
-          # Set the output for the next step
-          echo "tag=$FINAL_TAG" >> $GITHUB_OUTPUT
-
-      - name: Create and Push Tag
-        run: |
-          TAG_NAME="${{ steps.tag_checker.outputs.tag }}"
-          
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          
-          echo "Tagging commit with: $TAG_NAME"
-          git tag "$TAG_NAME"
-          git push origin "$TAG_NAME"
+          git tag "$tag"
+          git push origin "refs/tags/$tag"
