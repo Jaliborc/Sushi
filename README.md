@@ -1,4 +1,4 @@
-![Fishing Guide](https://cdn.jsdelivr.net/gh/Jaliborc/Sushi-3.2@web/preview/3.3/fishing-guide-westfall.webp)
+![Fishing Guide](https://cdn.jsdelivr.net/gh/Jaliborc/Sushi@web/preview/3.3/fishing-guide-westfall.webp)
 
 [![Patreon](http://img.shields.io/badge/news%20&%20rewards-patreon-ff4d42)](https://www.patreon.com/jaliborc)
 [![Paypal](http://img.shields.io/badge/donate-paypal-1d3fe5)](https://www.paypal.me/jaliborc)
@@ -9,21 +9,21 @@
 **Sushi brings a React-like, declarative approach to building interfaces in World of Warcraft.**
 
 You describe which widgets to show based on your addon's current state.
-When a [Group](https://jaliborc.github.io/Sushi-3.2/#Group) updates, Sushi creates, recycles and positions those widgets for you.
+When a [Group](https://jaliborc.github.io/Sushi/#Group) updates, Sushi creates, recycles and positions those widgets for you.
 
 Want to show a mana warning only to healers? Wrap its creation in an `if` statement.
-Sushi layouts automatically, and a [Scroll](https://jaliborc.github.io/Sushi-3.2/#Scroll) can add a scrollbar only when the controls no longer fit.
+Sushi layouts automatically, and a [Scroll](https://jaliborc.github.io/Sushi/#Scroll) can add a scrollbar only when the controls no longer fit.
 
-<p align="center"><br><img src="https://cdn.jsdelivr.net/gh/Jaliborc/Sushi-3.2@web/preview/3.3/dungeon-companion-westfall.webp" alt="Dungeon Companion settings panel">
-<br><em>Dungeon Companion built with <a href="https://jaliborc.github.io/Sushi-3.2/#ScrollingOptions">ScrollingOptions</a></em></p>
+<p align="center"><br><img src="https://cdn.jsdelivr.net/gh/Jaliborc/Sushi@web/preview/3.3/dungeon-companion-westfall.webp" alt="Dungeon Companion settings panel">
+<br><em>Dungeon Companion built with <a href="https://jaliborc.github.io/Sushi/#ScrollingOptions">ScrollingOptions</a></em></p>
 
 ## Getting Started
 
 > 💡 Requires [LibStub](https://www.wowace.com/projects/libstub) and [Poncho-2.0](https://github.com/jaliborc/poncho-2.0).
 
-**[Explore the Sushi documentation](https://jaliborc.github.io/Sushi-3.2/)** to see the widgets in game, browse the class hierarchy, and find methods, callbacks and Lua examples.
+**[Explore the Sushi documentation](https://jaliborc.github.io/Sushi/)** to see the widgets in game, browse the class hierarchy, and find methods, callbacks and Lua examples.
 
-For example, the [Choice](https://jaliborc.github.io/Sushi-3.2/#DropChoice) widget lets the player choose one option from a list. Here's how to build the home port selector from the Fishing Guide at the top of the page:
+For example, the [Choice](https://jaliborc.github.io/Sushi/#DropChoice) widget lets the player choose one option from a list. Here's how to build the home port selector from the Fishing Guide at the top of the page:
 
 ```lua
 local Sushi = LibStub('Sushi-3.3')
@@ -47,8 +47,8 @@ Use `SetCall` to register a callback. You can register several callbacks for the
 
 ## Building a Settings Panel
 
-[Group](https://jaliborc.github.io/Sushi-3.2/#Group) automatically arranges its children.
-[ScrollingOptions](https://jaliborc.github.io/Sushi-3.2/#ScrollingOptions) is a variant of `Group` that registers itself as a page under **Settings → AddOns** and displays a scrollbar when needed.
+[Group](https://jaliborc.github.io/Sushi/#Group) automatically arranges its children.
+[ScrollingOptions](https://jaliborc.github.io/Sushi/#ScrollingOptions) is a variant of `Group` that registers itself as a page under **Settings → AddOns** and displays a scrollbar when needed.
 
 ```lua
 local Sushi = LibStub('Sushi-3.3')
