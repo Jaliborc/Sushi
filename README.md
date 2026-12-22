@@ -6,7 +6,7 @@
 
 # Sushi-3.3 🍣
 
-**Sushi brings a React-like, declarative approach to building interfaces in World of Warcraft .**
+**Sushi brings a React-like, declarative approach to building interfaces in World of Warcraft.**
 
 You describe which widgets to show based on your addon's current state.
 When a [Group](https://jaliborc.github.io/Sushi-3.2/#Group) updates, Sushi creates, recycles and positions those widgets for you.
