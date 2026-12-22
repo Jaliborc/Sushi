@@ -1,5 +1,5 @@
 export default {
-  "repository": "https://github.com/Jaliborc/Sushi-3.2",
+  "repository": "https://github.com/Jaliborc/Sushi",
   "commit": "e17932e7b61d02026ed50e4e16b11cbab424c0e7",
   "width": 1260,
   "height": 716,
@@ -26,7 +26,7 @@ export default {
       "x": 14,
       "y": 336,
       "summary": "The root of the Sushi class hierarchy. It provides the lifecycle shared by Sushi widgets.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/Sushi-3.3.lua#L23",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/Sushi-3.3.lua#L23",
       "doc": "<p>Base exposes the <a href=\"https://github.com/Jaliborc/Poncho-2.0\" target=\"_blank\" rel=\"noopener noreferrer\">Poncho-2.0</a> base class and adds Sushi class registration and versioning. Sushi-defined methods named <code>Set*</code>, <code>Fire*</code>, <code>Show</code> and <code>Hide</code> return the widget for chaining when installed through the Sushi metatable.</p>\n<h3>Inherited lifecycle</h3>\n<dl class=\"api-table\"><div><dt><code>New (parent, …)</code></dt><dd>Acquires a widget and attaches it to its parent.</dd></div><div><dt><code>Reset</code></dt><dd>Resets widget state for reuse. Derived Sushi classes can extend the reset behavior.</dd></div><div><dt><code>Release</code></dt><dd>Returns the widget to the frame pool.</dd></div><div><dt><code>NewSushi (name, version, type, template, global)</code></dt><dd>Registers or updates a Sushi class, using the receiver as its superclass.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal Panel =\n  Sushi.Base:NewSushi(\n    'MyAddonPanel',\n    1,\n    'Frame'\n  )\nlocal panel = Panel(UIParent)\npanel:SetSize(200, 80)\npanel:SetPoint('CENTER')\npanel:Show()\n</code></pre>"
     },
     {
@@ -41,7 +41,7 @@ export default {
       "x": 195,
       "y": 336,
       "summary": "Adds custom events with multiple handlers. It also prepares pooled widgets for reuse.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Callable.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Callable.lua#L20",
       "doc": "<p>Callable is an abstract class which exposes methods for registering and firing custom frame events. Calls works much alike the native <a href=\"https://warcraft.wiki.gg/wiki/API_ScriptObject_SetScript\" target=\"_blank\" rel=\"noopener noreferrer\">SetScript</a> and <a href=\"https://warcraft.wiki.gg/wiki/API_ScriptObject_GetScript\" target=\"_blank\" rel=\"noopener noreferrer\">GetScript</a> methods, except multiple handlers are supported for a single event. Registered handlers are cleared on <code>:Release</code>.</p>\n<p>Callable also happens to be one of the most core classes of Sushi, and most other classes derive from it. Hence, many classes will display a list of <em>call events</em> in their documentation.</p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetCall (event, handler)</code></dt><dd>Appends a handler for the event. Handlers run in registration order.</dd></div><div><dt><code>GetCalls (event)</code></dt><dd>Returns the list of handler functions for the event.</dd></div><div><dt><code>FireCalls (event, ...)</code></dt><dd>Calls the widget&#39;s handler functions for the event with the given arguments. Generally, should only be called by the class implementation.</dd></div></dl><p>The <code>SetKeys(table)</code> method merges fields into the widget. The <code>OnReset</code> call fires before its state is cleared.</p>\n<h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnReset()</code></dt><dd>Fires before the widget clears its custom callbacks and instance state.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal b = Sushi.RedButton(parent)\nb:SetText('Apply')\n\nb:SetCall('OnApply', function()\n  print('Applying settings')\nend)\nb:FireCalls('OnApply')\n</code></pre>\n"
     },
     {
@@ -56,7 +56,7 @@ export default {
       "x": 376,
       "y": 328,
       "summary": "Adds mouseover tooltips and hover events to widgets.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Tipped.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Tipped.lua#L20",
       "doc": "<p>Tipped is an abstract class which exposes methods for providing mouse-over widget tooltips. Inherits from the <a href=\"#Callable\" data-class=\"Callable\">Callable</a> class.</p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetTooltip (h1, p)</code></dt><dd>Sets the header and body of the tooltip. The tooltip requires a title. The body is optional.</dd></div><div><dt><code>GetTooltip</code></dt><dd>Returns the tooltip&#39;s header and body.</dd></div><div><dt><code>GetTooltipAnchor</code></dt><dd>Returns an appropriate tooltip anchor given the frame position on the screen.</dd></div><div><dt><code>SetTip(h1, p)</code></dt><dd>Alias for <code>SetTooltip</code>.</dd></div><div><dt><code>GetTip()</code></dt><dd>Alias for <code>GetTooltip</code>.</dd></div><div><dt><code>GetTipAnchor()</code></dt><dd>Alias for <code>GetTooltipAnchor</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnEnter()</code></dt><dd>Fires when the pointer enters the widget.</dd></div><div><dt><code>OnLeave()</code></dt><dd>Fires when the pointer leaves the widget.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal b = Sushi.HelpButton(parent)\nb:SetTip('Help', 'Press Esc.')\n</code></pre>\n"
     },
     {
@@ -71,7 +71,7 @@ export default {
       "x": 557,
       "y": 555,
       "summary": "Adds a separate text label and small-font styling to widgets.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Labeled.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Labeled.lua#L20",
       "doc": "<p>Abstract class for implementing objects with a visible independent label. Inherits from <a href=\"#Tipped\" data-class=\"Tipped\">Tipped</a>.</p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetLabel (label)</code></dt><dd>Sets the current text label.</dd></div><div><dt><code>GetLabel</code></dt><dd>Returns the current label.</dd></div><div><dt><code>SetSmall (small)</code></dt><dd>Sets whether to use smaller fonts.</dd></div><div><dt><code>IsSmall</code></dt><dd>Returns if smaller fonts are enabled.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal field = Sushi.BoxEdit(parent)\nfield:SetLabel('Character')\nfield:SetSmall(true)\n</code></pre>"
     },
     {
@@ -86,7 +86,7 @@ export default {
       "x": 557,
       "y": 305,
       "summary": "Turns mouse clicks into Sushi events that can carry the widget’s current value.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Clickable.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Clickable.lua#L20",
       "doc": "<p>Abstract class that implements a click event. Inherits from <a href=\"#Tipped\" data-class=\"Tipped\">Tipped</a>.</p>\n<h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnClick(mouse, value)</code></dt><dd>Fires on click with the mouse button and, when available, the current widget value.</dd></div><div><dt><code>OnInput(value)</code></dt><dd>Fires next with the current widget value, if available.</dd></div><div><dt><code>OnUpdate()</code></dt><dd>Fires after OnClick and OnInput.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal b = Sushi.RedButton(parent)\nb:SetText('Apply')\n\nb:SetCall('OnClick', function(self)\n  print(self:GetText())\nend)\n</code></pre>"
     },
     {
@@ -101,7 +101,7 @@ export default {
       "x": 738,
       "y": 266,
       "summary": "A clickable card with artwork, a title, a description and a directional indicator.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Card.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Card.lua#L21",
       "doc": "<p>A card draws its art through Canvas. The horizontal layout puts the art beside the text; the vertical layout puts it above the text. Text changes trigger a layout pass.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Card.webp\" width=\"382\" height=\"87\" alt=\"Hearthstone icon, description and navigation arrow\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>Card(parent, title, text, art, orientation, backdrop)</code></dt><dd>Creates a card. Orientation defaults to HORIZONTAL.</dd></div><div><dt><code>SetText(title)</code></dt><dd>Sets the card title.</dd></div><div><dt><code>SetDescription(text) / GetDescription()</code></dt><dd>Set or read the supporting text.</dd></div><div><dt><code>SetArt(art, backdrop) / GetArt()</code></dt><dd>Set or read the Canvas source. Pass false for backdrop to omit the art’s border.</dd></div><div><dt><code>SetOrientation(orientation) / GetOrientation()</code></dt><dd>Set or read HORIZONTAL or VERTICAL. The card requests full width in horizontal layout and full height in vertical layout.</dd></div><div><dt><code>Layout()</code></dt><dd>Recalculates text and art placement and the card’s height.</dd></div><div><dt><code>SetLabel(title)</code></dt><dd>Alias for <code>SetText</code>.</dd></div><div><dt><code>GetLabel()</code></dt><dd>Alias for <code>GetText</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal card = Sushi.Card(\n  parent,\n  'Options',\n  'Configure the addon',\n  nil,\n  'HORIZONTAL',\n  false\n)\ncard:SetSize(320, 80)\ncard:SetPoint('CENTER')\n</code></pre>"
     },
     {
@@ -116,7 +116,7 @@ export default {
       "x": 738,
       "y": 382,
       "summary": "Adds text labels, adjustable font sizing and automatic button width.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Texted.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Texted.lua#L20",
       "doc": "<p>Abstract class for implementing variable width buttons with text. Inherits from <a href=\"#Clickable\" data-class=\"Clickable\">Clickable</a>.</p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetLabel (text)</code></dt><dd>Alias for <code>:SetText</code></dd></div><div><dt><code>GetLabel</code></dt><dd>Alias for <code>:GetText</code></dd></div><div><dt><code>SetSmall (small)</code></dt><dd>Sets whether to use smaller fonts.</dd></div><div><dt><code>IsSmall</code></dt><dd>Returns if small fonts are enabled.</dd></div></dl><p>Derived classes can set <code>MinWidth</code> and <code>WidthOff</code> to configure the minimum width and padding applied to measured text.</p><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal b = Sushi.RedButton(parent)\nb:SetText('Save')\nb:SetSmall(true)\n</code></pre>"
     },
     {
@@ -131,7 +131,7 @@ export default {
       "x": 738,
       "y": 208,
       "summary": "A question-mark button for contextual help.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Help.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Help.lua#L20",
       "doc": "<p>HelpButton is a <a href=\"https://warcraft.wiki.gg/wiki/Widget_API#Button\" target=\"_blank\" rel=\"noopener noreferrer\">button</a> class which inherits from <a href=\"#Clickable\" data-class=\"Clickable\">Clickable</a> and provides buttons with a question mark appearance. It does not expose any additional API.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/HelpButton.webp\" width=\"204\" height=\"38\" alt=\"Information icon beside How do portals work?\" loading=\"lazy\"></p>\n<h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal b = Sushi.HelpButton(parent)\nb:SetTip('Help', 'Press Esc.')\n\nb:SetCall('OnClick', function()\n  print('Open addon options.')\nend)\n</code></pre>\n"
     },
     {
@@ -146,7 +146,7 @@ export default {
       "x": 919,
       "y": 424,
       "summary": "A standard World of Warcraft push button with a text label.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Red.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Red.lua#L20",
       "doc": "<p>RedButton is a <a href=\"https://warcraft.wiki.gg/wiki/Widget_API#Button\" target=\"_blank\" rel=\"noopener noreferrer\">button</a> class which inherits from <a href=\"#TextedClickable\" data-class=\"TextedClickable\">TextedClickable</a> and provides the standard blue/gray push buttons found throughout the game, styled after the native <code>UIPanelButtonNoTooltipTemplate</code>. It does not provide any additional API.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/RedButton.webp\" width=\"204\" height=\"40\" alt=\"Red Enter Dungeon button\" loading=\"lazy\"></p>\n<h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal b = Sushi.RedButton(parent)\nb:SetText('Order')\n\nb:SetCall('OnClick', function()\n  print('Order placed.')\nend)\n</code></pre>\n"
     },
     {
@@ -161,7 +161,7 @@ export default {
       "x": 1100,
       "y": 424,
       "summary": "A muted push button for secondary actions.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Gray.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Gray.lua#L20",
       "doc": "<p>GrayButton is a <a href=\"https://warcraft.wiki.gg/wiki/Widget_API#Button\" target=\"_blank\" rel=\"noopener noreferrer\">button</a> class which inherits from <a href=\"#RedButton\" data-class=\"RedButton\">RedButton</a> and provides buttons with a constant gray background, even when enabled. It is typically used for secondary actions.</p>\n<p>It does not provide any additional API.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/GrayButton.webp\" width=\"186\" height=\"40\" alt=\"Gray Leave Queue button\" loading=\"lazy\"></p>\n<h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal b = Sushi.GrayButton(parent)\nb:SetText('Reset')\n\nb:SetCall('OnClick', function()\n  print('Reset settings?')\nend)\n</code></pre>\n"
     },
     {
@@ -176,7 +176,7 @@ export default {
       "x": 738,
       "y": 92,
       "summary": "A text header with optional underlining and opt-in click handling.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Header.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Header.lua#L20",
       "doc": "<p>The header wraps its text to the assigned width and updates its height when resized. It dispatches click behavior when an <code>OnClick</code> or <code>OnInput</code> handler is registered.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Header.webp\" width=\"387\" height=\"38\" alt=\"The Jade Forest heading with a gold divider\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>Header(parent, text, font, underlined)</code></dt><dd>Creates a header with the given text, font and optional underline offset.</dd></div><div><dt><code>SetText(text)</code></dt><dd>Updates the header text.</dd></div><div><dt><code>SetNormalFontObject(font)</code></dt><dd>Changes the font.</dd></div><div><dt><code>SetUnderlined(offset) / IsUnderlined()</code></dt><dd>Configure or query the underline.</dd></div><div><dt><code>SetJustifyH(justify) / GetJustifyH()</code></dt><dd>Set or read horizontal text justification.</dd></div><div><dt><code>SetLabel(text)</code></dt><dd>Alias for <code>SetText</code>.</dd></div><div><dt><code>GetLabel()</code></dt><dd>Alias for <code>GetText</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal h = Sushi.Header(\n  parent, 'General settings'\n)\nh:SetWidth(240)\nh:SetJustifyH('LEFT')\n</code></pre>"
     },
     {
@@ -191,7 +191,7 @@ export default {
       "x": 738,
       "y": 150,
       "summary": "A settings-style header that toggles a checked state.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/ExpandHeader.lua#L1",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/ExpandHeader.lua#L1",
       "doc": "<p>ExpandHeader uses Blizzard’s settings expandable-section template. It updates the indicator and dispatches Sushi input events when clicked.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/ExpandHeader.webp\" width=\"331\" height=\"85\" alt=\"Travel Routes expanded and Flight Paths collapsed\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>ExpandHeader(parent, text, font)</code></dt><dd>Creates a header with the optional font.</dd></div><div><dt><code>SetChecked(checked) / GetChecked()</code></dt><dd>Set or read the expanded state.</dd></div><div><dt><code>SetJustifyH(justify) / GetJustifyH()</code></dt><dd>Set or read horizontal text alignment.</dd></div><div><dt><code>SetValue(checked)</code></dt><dd>Alias for <code>SetChecked</code>.</dd></div><div><dt><code>GetValue()</code></dt><dd>Alias for <code>GetChecked</code>.</dd></div><div><dt><code>SetExpanded(expanded)</code></dt><dd>Alias for <code>SetChecked</code>.</dd></div><div><dt><code>IsExpanded()</code></dt><dd>Alias for <code>GetChecked</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal h = Sushi.ExpandHeader(\n  parent,\n  'Advanced'\n)\nh:SetExpanded(false)\n\nh:SetCall('OnClick', function(self)\n  options:SetShown(\n    self:IsExpanded()\n  )\nend)\n</code></pre>"
     },
     {
@@ -206,7 +206,7 @@ export default {
       "x": 919,
       "y": 366,
       "summary": "A dark push button with a separate focus highlight.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Onyx.lua#L1",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Onyx.lua#L1",
       "doc": "<p>OnyxButton uses the text sizing and custom events of TextedClickable. Its focus highlight is a visual state controlled by the caller.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/OnyxButton.webp\" width=\"224\" height=\"92\" alt=\"Rated Battlegrounds focused above Arena Skirmish\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>OnyxButton(parent, text, focused)</code></dt><dd>Creates a labeled button with an optional initial focus highlight.</dd></div><div><dt><code>SetFocus(focused) / IsFocused()</code></dt><dd>Show, hide or query the focus highlight.</dd></div><div><dt><code>SetText(text)</code></dt><dd>Updates the label using the inherited automatic sizing.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal b = Sushi.OnyxButton(\n  parent,\n  'General',\n  true\n)\nb:SetPoint('CENTER')\nb:SetFocus(false)\n</code></pre>"
     },
     {
@@ -221,7 +221,7 @@ export default {
       "x": 919,
       "y": 540,
       "summary": "The standard in-game checkbox with a text label.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Check.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Check.lua#L20",
       "doc": "<p>Check is a <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_CheckButton\" target=\"_blank\" rel=\"noopener noreferrer\">checkbutton</a> class which inherits from the <a href=\"#TextedClickable\" data-class=\"TextedClickable\">TextedClickable</a> class and provides the standard in-game checkbox appearance, using the native <code>UI-CheckBox-*</code> textures.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Check.webp\" width=\"204\" height=\"67\" alt=\"Quest markers selected and low-level quest tracking cleared\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetValue (checked)</code></dt><dd>Alias for <code>:SetChecked</code>.</dd></div><div><dt><code>GetValue</code></dt><dd>Alias for <code>:GetChecked</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal b = Sushi.Check(parent)\nb:SetLabel('Show hints')\n\nb:SetCall('OnInput', function(_, on)\n  print('Hints:', on)\nend)\n</code></pre>\n"
     },
     {
@@ -236,7 +236,7 @@ export default {
       "x": 919,
       "y": 308,
       "summary": "A selectable card with a checkbox indicator and checked-state styling.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Card.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Card.lua#L21",
       "doc": "<p>CardCheck reuses the Card layout. The selected state shows a checked indicator and restores the art’s saturation.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/CardCheck.webp\" width=\"432\" height=\"223\" alt=\"Frost selected beside Fire in a bordered group\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>CardCheck(parent, title, text, art, orientation, checked, backdrop)</code></dt><dd>Creates a card with an initial checked state.</dd></div><div><dt><code>SetChecked(checked) / GetChecked()</code></dt><dd>Set or read the selection and update the card’s appearance.</dd></div><div><dt><code>SetValue(checked)</code></dt><dd>Alias for <code>SetChecked</code>.</dd></div><div><dt><code>GetValue()</code></dt><dd>Alias for <code>GetChecked</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal card = Sushi.CardCheck(\n  parent, 'Hints', 'Show tips on hover',\n  nil, 'VERTICAL', true, false\n)\ncard:SetChecked(false)\n</code></pre>"
     },
     {
@@ -251,7 +251,7 @@ export default {
       "x": 1100,
       "y": 568,
       "summary": "A checkbox with a separate control for expanding or collapsing content.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Expand.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Expand.lua#L20",
       "doc": "<p>ExpandCheck is a <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_CheckButton\" target=\"_blank\" rel=\"noopener noreferrer\">checkbutton</a> class which inherits from <a href=\"#Check\" data-class=\"Check\">Check</a> and adds an extra plus/minus toggle button to the left of the checkbox. It is useful for rows that can both be enabled/disabled and expanded to reveal more content.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/ExpandCheck.webp\" width=\"163\" height=\"100\" alt=\"Gathering expanded with Herbalism checked and Mining unchecked\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetExpanded (can [,is])</code></dt><dd>Sets whether the expand button is available (<code>can</code>), and whether the row is currently expanded (<code>is</code>). When <code>can</code> is false, the toggle is grayed out.</dd></div><div><dt><code>IsExpanded</code></dt><dd>Returns two values: whether the toggle is available, and whether the row is expanded.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnExpand(expanded)</code></dt><dd>Fires when the separate expand control toggles, with the new expanded state.</dd></div><div><dt><code>OnUpdate()</code></dt><dd>Fires after OnExpand.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal b = Sushi.ExpandCheck(\n  parent, 'Show advanced'\n)\n\nb:SetCall('OnExpand', function(_, open)\n  options:SetShown(open)\nend)\n</code></pre>\n"
     },
     {
@@ -266,7 +266,7 @@ export default {
       "x": 1100,
       "y": 510,
       "summary": "A checkbox with a text label and a Canvas-powered icon.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Icon.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Icon.lua#L21",
       "doc": "<p>The icon supports separate width and height and can use Canvas sources such as atlas names, textures, and draw callbacks.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/IconCheck.webp\" width=\"163\" height=\"115\" alt=\"Frost Armor selected and Mage Armor unselected\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>IconCheck(parent, art, text, width, height)</code></dt><dd>Creates a labeled checkbox with artwork.</dd></div><div><dt><code>SetArt(art, width, height) / GetArt()</code></dt><dd>Set or read the artwork, optionally overriding the dimensions.</dd></div><div><dt><code>SetChecked(checked) / GetChecked()</code></dt><dd>Set or read the checkbox state.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal path = 'Interface/Icons/'\nlocal art = path\n  .. 'INV_Misc_QuestionMark'\n\nlocal check = Sushi.IconCheck(\n  parent,\n  art,\n  'Show hints',\n  24,\n  24\n)\ncheck:SetChecked(true)\n</code></pre>"
     },
     {
@@ -281,7 +281,7 @@ export default {
       "x": 738,
       "y": 440,
       "summary": "Provides shared text-input behavior, including committing or cancelling edits.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Editable.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Editable.lua#L20",
       "doc": "<p>An abstract class for implementing interactive <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_EditBox\" target=\"_blank\" rel=\"noopener noreferrer\">editboxes</a>. Inherits from <a href=\"#Labeled\" data-class=\"Labeled\">Labeled</a>.</p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetValue (value)</code></dt><dd>Sets the text value of the object.</dd></div><div><dt><code>GetValue</code></dt><dd>Returns the text value of the object. Notice this is not always the same as <code>:GetText</code>, which is the current edited text.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnText(value)</code></dt><dd>Fires whenever the text changes. The value is the current text, including edits made before Enter.</dd></div><div><dt><code>OnInput(value)</code></dt><dd>Fires on Enter with the committed text.</dd></div><div><dt><code>OnUpdate()</code></dt><dd>Fires after OnInput on Enter.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal field = Sushi.BoxEdit(\n  parent,\n  'Name',\n  'Player'\n)\n\nfield:SetCall('OnInput', function(_, value)\n  print(value)\nend)\n</code></pre>"
     },
     {
@@ -296,7 +296,7 @@ export default {
       "x": 919,
       "y": 598,
       "summary": "The standard light-bordered text input, built on the native InputBoxTemplate.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Box.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Box.lua#L20",
       "doc": "<p>BoxEdit is an <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_EditBox\" target=\"_blank\" rel=\"noopener noreferrer\">editbox</a> class which inherits from <a href=\"#Editable\" data-class=\"Editable\">Editable</a> and provides the standard light-bordered text input field, styled after the native <code>InputBoxTemplate</code>. It provides no additional API.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/BoxEdit.webp\" width=\"258\" height=\"55\" alt=\"Guild name field containing The Wandering Koi\" loading=\"lazy\"></p>\n<h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal field = Sushi.BoxEdit(\n  parent, 'Greeting',\n  'Welcome'\n)\n\nfield:SetCall('OnText', function(_, text)\n  print(text)\nend)\n</code></pre>\n"
     },
     {
@@ -311,7 +311,7 @@ export default {
       "x": 919,
       "y": 656,
       "summary": "A dark text box with optional formatting for its displayed value.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Dark.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Dark.lua#L20",
       "doc": "<p>DarkEdit is an <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_EditBox\" target=\"_blank\" rel=\"noopener noreferrer\">editbox</a> class which inherits from <a href=\"#Editable\" data-class=\"Editable\">Editable</a> and implements the small, dark, centered value display commonly seen next to sliders, styled after the native <code>InputBoxScriptTemplate</code>. It is used internally by <a href=\"#Slider\" data-class=\"Slider\">Slider</a>.</p>\n<p>Unlike a regular editbox, <code>DarkEdit</code> automatically resizes to fit the current value, and it supports a pattern where <code>%s</code> is replaced by the value, with the surrounding text displayed on a separate, non-editable background.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/DarkEdit.webp\" width=\"275\" height=\"48\" alt=\"Opacity and range fields with units and an unlabeled +3 field\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetPattern (pattern)</code></dt><dd>Sets the format used to display the value, where <code>%s</code> is the current value. For example, <code>&#39;%s%&#39;</code> displays <code>50</code> as <code>50%</code>.</dd></div><div><dt><code>GetPattern</code></dt><dd>Returns the pattern string, with <code>%s</code> representing the value position.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal field = Sushi.DarkEdit(\n  parent, 50, '%s%%'\n)\n\nfield:SetCall('OnInput', function(_, n)\n  print('Opacity:', n)\nend)\n</code></pre>\n"
     },
     {
@@ -326,7 +326,7 @@ export default {
       "x": 376,
       "y": 270,
       "summary": "Edits a copper amount using separate gold, silver and copper boxes.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Money.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Money.lua#L20",
       "doc": "<p>Tab moves between denominations. The editor’s value is expressed in copper.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/MoneyEdit.webp\" width=\"253\" height=\"37\" alt=\"128 gold, 75 silver and 30 copper in separate fields\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>MoneyEdit(parent, value)</code></dt><dd>Creates an editor for a value in copper.</dd></div><div><dt><code>SetValue(value) / GetValue()</code></dt><dd>Set or read the integer amount in copper. SetValue clamps negative values and leaves a focused editor alone.</dd></div><div><dt><code>SetEnabled(enabled) / IsEnabled()</code></dt><dd>Enable, disable or query the component edit boxes.</dd></div><div><dt><code>HasFocus()</code></dt><dd>Reports whether any denomination box has focus.</dd></div><div><dt><code>SetCopper(value)</code></dt><dd>Alias for <code>SetValue</code>.</dd></div><div><dt><code>GetCopper()</code></dt><dd>Alias for <code>GetValue</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnText(value)</code></dt><dd>Fires when any denomination changes, with the current total in copper.</dd></div><div><dt><code>OnInput(value)</code></dt><dd>Fires on Enter with the total in copper.</dd></div><div><dt><code>OnUpdate()</code></dt><dd>Fires after OnInput on Enter.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal money = Sushi.MoneyEdit(\n  parent,\n  12500\n)\nmoney:SetPoint('CENTER')\nprint(money:GetCopper())\n</code></pre>"
     },
     {
@@ -341,7 +341,7 @@ export default {
       "x": 557,
       "y": 90,
       "summary": "Draws textures, text, templates and animated flipbooks inside a frame.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Canvas.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Canvas.lua#L20",
       "doc": "<p>Use <code>SetArt</code> to replace the drawing in a single call, or <code>Draw</code> to add regions. Each source may be a function, a recognized template, atlas or texture name, plain text, or a table.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Canvas.webp\" width=\"484\" height=\"114\" alt=\"A fishing float drawn with shapes beside a fishing skill panel with an icon, text and a progress bar at 225 of 300\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>Canvas(parent, art, width, height)</code></dt><dd>Creates the frame and draws the initial art.</dd></div><div><dt><code>SetArt(art, width, height)</code></dt><dd>Clears existing regions and sizes the frame from explicit dimensions, atlas dimensions, or the default size.</dd></div><div><dt><code>Draw(source, ...)</code></dt><dd>Adds art and returns the created region or the drawing callback’s result. Table sources support flipbook, atlas, texture, or template; padding and color can be configured.</dd></div><div><dt><code>Clear()</code></dt><dd>Releases template frames, stops animations, and hides pooled regions.</dd></div><div><dt><code>Circle(left, top, right, bottom, r, g, b, a)</code></dt><dd>Adds a masked circular region.</dd></div><div><dt><code>Rect(left, top, right, bottom, rotation, r, g, b, a)</code></dt><dd>Adds a filled rectangle.</dd></div><div><dt><code>Texture(path, left, top, right, bottom, coords, margins, rotation, r, g, b, a)</code></dt><dd>Adds a texture with optional cropping, margins, rotation and tint.</dd></div><div><dt><code>Atlas(name, left, top, right, bottom, r, g, b, a, rotation)</code></dt><dd>Adds a Blizzard atlas region.</dd></div><div><dt><code>FlipBook(source, left, top, right, bottom, r, g, b, a)</code></dt><dd>Loops the texture in source.flipbook using columns and rows, optional frames, and fps (default 8).</dd></div><div><dt><code>Text(text, x, y, font, width, justifyH, justifyV)</code></dt><dd>Adds and returns a font string.</dd></div><div><dt><code>Template(name, left, top, right, bottom, options)</code></dt><dd>Adds a pooled template frame. BackdropTemplate supports backdrop settings, color and edgeColor.</dd></div><div><dt><code>SetDesaturation(amount) / GetDesaturation()</code></dt><dd>Set or read the desaturation applied to compatible regions.</dd></div><div><dt><code>SetBackdrop(art, width, height)</code></dt><dd>Alias for <code>SetArt</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal art = Sushi.Canvas(\n  parent, nil, 160, 40\n)\nart:Rect(0, 0, 0, 0, 0, 0.1, 0.2, 0.3, 1)\nart:Text('Ready', 8, 8)\nart:SetPoint('CENTER')\n</code></pre>"
     },
     {
@@ -356,7 +356,7 @@ export default {
       "x": 738,
       "y": 556,
       "summary": "Displays and edits the two keybinding slots for a game action or a custom binding.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Keybinding.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Keybinding.lua#L20",
       "doc": "<p>Left-click a slot to begin or stop capture, right-click to clear it, and press Escape to cancel capture. Native actions save to the current binding set. Custom bindings use the callbacks supplied by the addon.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Keybinding.webp\" width=\"534\" height=\"40\" alt=\"Open map bound to M and Shift-M\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>Keybinding(parent, action)</code></dt><dd>Accepts a game binding action name or a table with label, get(slot), and set(slot, key).</dd></div><div><dt><code>SetEnabled(enabled) / IsEnabled()</code></dt><dd>Enable, disable or query the row.</dd></div><div><dt><code>RefreshBindings()</code></dt><dd>Refreshes the slot labels after binding changes.</dd></div><div><dt><code>ApplyBinding(slot, key)</code></dt><dd>Assigns a key or clears the slot when key is nil.</dd></div><div><dt><code>StopCapture()</code></dt><dd>Ends capture on the active row.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal row = Sushi.Keybinding(\n  parent,\n  'JUMP'\n)\nrow:SetPoint('TOPLEFT')\n</code></pre>"
     },
     {
@@ -371,7 +371,7 @@ export default {
       "x": 919,
       "y": 482,
       "summary": "A button with a color swatch that opens the in-game color picker.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Color.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Color.lua#L20",
       "doc": "<p>ColorPicker is a color selection button which inherits from the <a href=\"#TextedClickable\" data-class=\"TextedClickable\">TextedClickable</a> class. It displays a color swatch and, when clicked, opens the native color picker dialog.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/ColorPicker.webp\" width=\"138\" height=\"68\" alt=\"Teal and red swatches for friendly and hostile units\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetValue (color)</code></dt><dd>Sets the current value using a <code>color mixin</code> object.</dd></div><div><dt><code>GetValue</code></dt><dd>Returns the current value as a <code>color mixin</code> object.</dd></div><div><dt><code>HasAlpha</code></dt><dd>Returns whether alpha is enabled (i.e. the current value has a numeric <code>a</code> channel).</dd></div><div><dt><code>SetColor(color)</code></dt><dd>Alias for <code>SetValue</code>.</dd></div><div><dt><code>GetColor()</code></dt><dd>Alias for <code>GetValue</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnColor(color)</code></dt><dd>Fires with the new color object when the swatch or opacity changes, or with the original color when the picker is cancelled.</dd></div><div><dt><code>OnInput(color)</code></dt><dd>Fires after OnColor with the same color object.</dd></div><div><dt><code>OnUpdate()</code></dt><dd>Fires when the color picker closes while this widget is active and pressed.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal color = CreateColor(0.2, 0.6, 1)\nlocal picker =\n  Sushi.ColorPicker(\n    parent,\n    'Highlight',\n    color\n  )\n\npicker:SetCall('OnColor', function(_, value)\n  print(value:GetRGB())\nend)\n</code></pre>\n"
     },
     {
@@ -388,7 +388,7 @@ export default {
       "x": 376,
       "y": 212,
       "summary": "An anchored tutorial tip with text, a directional arrow and a close button.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/GlowBox.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/GlowBox.lua#L21",
       "doc": "<p>Glowbox is a <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_Frame\" target=\"_blank\" rel=\"noopener noreferrer\">frame</a> class which inherits from <a href=\"#Callable\" data-class=\"Callable\">Callable</a> and provides popup boxes as commonly found in in-game tutorials.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Glowbox.webp\" width=\"327\" height=\"182\" alt=\"A tip explaining the Set Hearthstone button\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetText (text)</code></dt><dd>Sets the text to be displayed on the box.</dd></div><div><dt><code>GetText</code></dt><dd>Returns the text currently being displayed by the box.</dd></div><div><dt><code>SetDirection (direction)</code></dt><dd>Sets the arrow direction. Valid values are <code>BOTTOM</code>, <code>TOP</code>, <code>LEFT</code> and <code>RIGHT</code>.</dd></div><div><dt><code>GetDirection</code></dt><dd>Returns the current arrow direction.</dd></div><div><dt><code>HelpTip(...)</code></dt><dd>Alias for <code>Glowbox</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnClose()</code></dt><dd>Fires when the close button is clicked, before the box hides.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal tip = Sushi.Glowbox(\n  parent, 'This is the map.',\n  'BOTTOM'\n)\ntip:SetPoint('BOTTOM', Minimap, 'TOP')\n</code></pre>\n"
     },
     {
@@ -403,7 +403,7 @@ export default {
       "x": 738,
       "y": 614,
       "summary": "A labeled slider with mouse-wheel support and an editable value field.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Slider.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Slider.lua#L21",
       "doc": "<p>Slider is a <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_Slider\" target=\"_blank\" rel=\"noopener noreferrer\">slider</a> class which inherits from <a href=\"#Labeled\" data-class=\"Labeled\">Labeled</a> and uses the native <code>OptionsSliderTemplate</code>. It uses a <a href=\"#DarkEdit\" data-class=\"DarkEdit\">DarkEdit</a> internally to display and edit the current value, and supports mouse-wheel interaction.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Slider.webp\" width=\"284\" height=\"54\" alt=\"Music Volume set to 65 percent\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetPattern (pattern)</code></dt><dd>Sets the format used to display the slider&#39;s value, where <code>%s</code> is the current value.</dd></div><div><dt><code>GetPattern</code></dt><dd>Returns the format string being used to display the slider&#39;s value.</dd></div><div><dt><code>SetRange (min, max [,minText] [,maxText])</code></dt><dd>Sets the slider&#39;s minimum and maximum values, and optionally the text displayed at each end.</dd></div><div><dt><code>GetRange</code></dt><dd>Returns the slider&#39;s minimum and maximum values, and their labels.</dd></div><div><dt><code>SetValueStep (step), GetValueStep</code></dt><dd>Sets/gets the value step, used both for dragging and for the mouse wheel.</dd></div><div><dt><code>SetValue (value [,manual])</code></dt><dd>Sets the value. Pass <code>manual = true</code> to fire the <code>OnValue</code>/<code>OnInput</code> calls.</dd></div><div><dt><code>GetValue</code></dt><dd>Returns the current value.</dd></div><div><dt><code>SetStep(step)</code></dt><dd>Alias for <code>SetValueStep</code>.</dd></div><div><dt><code>GetStep()</code></dt><dd>Alias for <code>GetValueStep</code>.</dd></div><div><dt><code>SetText(text)</code></dt><dd>Alias for <code>SetLabel</code>.</dd></div><div><dt><code>GetText()</code></dt><dd>Alias for <code>GetLabel</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnValue(value)</code></dt><dd>Fires when a value change is marked as manual.</dd></div><div><dt><code>OnInput(value)</code></dt><dd>Fires after OnValue with the same value.</dd></div><div><dt><code>OnUpdate()</code></dt><dd>Fires after a mouse-wheel change or on mouse release.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal slider = Sushi.Slider(\n  parent, 'Opacity', 50,\n  0, 100, 5, '%s%%'\n)\n\nslider:SetCall('OnInput', function(_, n)\n  print('Opacity:', n)\nend)\n</code></pre>\n"
     },
     {
@@ -418,7 +418,7 @@ export default {
       "x": 738,
       "y": 34,
       "summary": "Builds and lays out child widgets in rows or columns and inherits drawing from Canvas.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Group.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Group.lua#L21",
       "doc": "<p>Children can be added directly, by class name or using a constructor function. Layout supports <code>.left</code>, <code>.right</code>, <code>.top</code> and <code>.bottom</code> offsets on each child. <code>.width</code> and <code>.height</code> are optional numeric fractions of the group's dimension, such as <code>0.5</code> or <code>1.0</code>. Use <code>centerX</code> or <code>centerY</code> to centre on an axis, and <code>absolute</code> to keep a child out of automatic layout.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Group.webp\" width=\"430\" height=\"191\" alt=\"Party invitations enabled for friends and guild members\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>Group(parent, children)</code></dt><dd>Creates a group with an optional child builder.</dd></div><div><dt><code>SetChildren(builder, force) / UpdateChildren(force)</code></dt><dd>Set or rerun the builder.</dd></div><div><dt><code>Add(object, ...)</code></dt><dd>Adds a child or constructs one from a Sushi class name or constructor.</dd></div><div><dt><code>AddBreak()</code></dt><dd>Starts a new row or column in the flow.</dd></div><div><dt><code>SetFlow(orientation, resizing, wrap) / GetFlow()</code></dt><dd>Configure or read the flow axis, resizing policy and optional maximum number of children per line.</dd></div><div><dt><code>SetOrientation(orientation) / GetOrientation()</code></dt><dd>Set or read HORIZONTAL or VERTICAL flow.</dd></div><div><dt><code>SetResizing(resizing) / GetResizing()</code></dt><dd>Set or read HORIZONTAL, VERTICAL, BOTH, or a disabled resizing policy.</dd></div><div><dt><code>SetWrap(count) / GetWrap()</code></dt><dd>Set or read the optional count-based wrap limit.</dd></div><div><dt><code>Layout(force)</code></dt><dd>Repositions children and resizes the content as configured. Force requests immediate layout.</dd></div><div><dt><code>IterateChildren() / NumChildren()</code></dt><dd>Iterate over or count tracked layout entries.</dd></div><div><dt><code>ReleaseChildren()</code></dt><dd>Releases tracked child widgets and clears the layout entries.</dd></div><div><dt><code>Update(force)</code></dt><dd>Alias for <code>UpdateChildren</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnChildren()</code></dt><dd>Fires when rebuilding the group, after its old children are released and before layout.</dd></div><div><dt><code>OnUpdate()</code></dt><dd>Fires on the group after an added child emits OnUpdate and the group refreshes.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal group = Sushi.Group(parent)\ngroup:SetSize(240, 100)\ngroup:SetPoint('TOPLEFT')\ngroup:SetFlow('HORIZONTAL', 'VERTICAL', 2)\n\ngroup:SetChildren(function(g)\n  g:Add('Check', 'Sound')\n  g:Add('Check', 'Hints')\nend)\n</code></pre>"
     },
     {
@@ -433,7 +433,7 @@ export default {
       "x": 919,
       "y": 76,
       "summary": "Lays out a Group in a vertically scrollable viewport with a minimal scrollbar.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Scroll.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Scroll.lua#L21",
       "doc": "<p>Scroll uses the viewport for available layout space and a separate frame for its children. The scrollbar hides when there is nothing to scroll.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Scroll.webp\" width=\"248\" height=\"182\" alt=\"Scrollable list of five destination buttons\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>Scroll(parent, children)</code></dt><dd>Creates a scrollable group with an optional child builder.</dd></div><div><dt><code>ScrollTo(value) / GetScroll()</code></dt><dd>Set or read the vertical offset.</dd></div><div><dt><code>GetScrollRange()</code></dt><dd>Returns the available vertical scroll distance.</dd></div><div><dt><code>SetScrollStep(step) / GetScrollStep()</code></dt><dd>Set or read the wheel pan extent, initially 30.</dd></div><div><dt><code>SetBackdrop(template)</code></dt><dd>Applies Canvas artwork and refits the viewport inside the backdrop.</dd></div><div><dt><code>Update(force)</code></dt><dd>Alias for <code>UpdateChildren</code>.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnScroll(offset)</code></dt><dd>Fires when the vertical scroll position changes, with the new offset.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal list = Sushi.Scroll(parent)\nlist:SetSize(220, 100)\nlist:SetPoint('TOPLEFT')\n\nlist:SetChildren(function(g)\n  for i = 1, 20 do\n    g:Add('Header', 'Row ' .. i)\n    g:AddBreak()\n  end\nend)\n</code></pre>"
     },
     {
@@ -448,7 +448,7 @@ export default {
       "x": 919,
       "y": 134,
       "summary": "Displays a scrollable window of entries in a Group layout.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/FauxScroll.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/FauxScroll.lua#L20",
       "doc": "<p>FauxScroll is a <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_Frame\" target=\"_blank\" rel=\"noopener noreferrer\">frame</a> class which inherits from <a href=\"#Group\" data-class=\"Group\">Group</a> and adds a scroll bar using <code>FauxScrollFrameTemplate</code> with a <code>MinimalScrollBar</code>. It is designed for layouts with a fixed number of displayed rows and a potentially larger total number of entries.</p>\n<p>Unlike <a href=\"#Group\" data-class=\"Group\">Group</a>, only the currently visible entries should be added to the layout, and re-added as the user scrolls.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/FauxScroll.webp\" width=\"238\" height=\"187\" alt=\"Four zone checkboxes with Moonglade and Felwood selected\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetNumEntries (num)</code></dt><dd>Sets the total number of entries (used to update the scroll bar).</dd></div><div><dt><code>NumEntries</code></dt><dd>Returns the total number of entries.</dd></div><div><dt><code>SetMaxDisplayed (max)</code></dt><dd>Sets how many entries are visible at once.</dd></div><div><dt><code>GetMaxDisplayed</code></dt><dd>Returns the number of visible entries.</dd></div><div><dt><code>SetEntrySize (height)</code></dt><dd>Sets the height of each entry, in pixels.</dd></div><div><dt><code>GetEntrySize</code></dt><dd>Returns the entry height.</dd></div><div><dt><code>First</code></dt><dd>Returns the index of the first visible entry.</dd></div><div><dt><code>Last</code></dt><dd>Returns the index of the last visible entry.</dd></div><div><dt><code>GetOffset</code></dt><dd>Returns the current scroll offset.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal list = Sushi.FauxScroll(\n  parent, 6, 24\n)\nlist:SetNumEntries(#items)\n\nlist:SetChildren(function(g)\n  for i = g:First(), g:Last() do\n    g:Add('Header', items[i])\n  end\nend)\n</code></pre>\n"
     },
     {
@@ -463,7 +463,7 @@ export default {
       "x": 919,
       "y": 18,
       "summary": "Builds taint-free stacked dialogs with optional text, item, or money content.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L20",
       "doc": "<p>Pass a configuration table or the name of a Blizzard static popup. Dialogs can display an <code>item</code> and <code>stackCount</code>, a fixed <code>money</code> amount, or a <code>moneyInput</code> field. The dialog also supports text input through <code>editBox</code>.</p><p>Set <code>CanAccept(self, value)</code> in the configuration table to control the first button. It receives the popup and the same value as <code>OnAccept</code> (text, copper, or nil). Return true to allow confirmation. The popup checks the condition when it creates the button, whenever the input changes, and before accepting. A false or nil result disables the button and blocks Enter. Omit the callback to allow confirmation by default.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Popup.webp\" width=\"536\" height=\"146\" alt=\"Prompt to donate 20 Linen Cloth with Donate and Cancel buttons\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>Popup(input)</code></dt><dd>Opens a configured dialog and applies its duplicate and exclusivity rules.</dd></div><div><dt><code>Toggle(input) / Cancel(input)</code></dt><dd>Toggle the dialog or dismiss a matching active dialog.</dd></div><div><dt><code>GetActive(target) / IterateActive()</code></dt><dd>Find or iterate over active Sushi dialogs.</dd></div><div><dt><code>External(url)</code></dt><dd>Shows a dialog containing a URL for the player to copy.</dd></div><div><dt><code>UpdateAccept()</code></dt><dd>Call this on the popup to refresh the button when an external condition changes.</dd></div><div><dt><code>Accept()</code></dt><dd>Checks CanAccept again. If allowed, fires OnAccept and closes the popup.</dd></div><div><dt><code>Release(reason)</code></dt><dd>Closes the dialog and reports cancellation when given a cancellation reason.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnAccept(value)</code></dt><dd>Fires before the popup closes with the current text or money value, if present.</dd></div><div><dt><code>OnCancel(reason)</code></dt><dd>Fires when an active popup is released with a cancellation reason.</dd></div></dl><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nSushi.Popup:New {\n  text = 'Enter a name (at least 3 characters)',\n  editBox = '',\n  button1 = OKAY,\n  button2 = CANCEL,\n  CanAccept = function(self, text)\n    return strlenutf8(strtrim(text)) &gt;= 3\n  end,\n  OnAccept = function(self, text)\n    print(strtrim(text))\n  end\n}\n</code></pre>"
     },
     {
@@ -478,7 +478,7 @@ export default {
       "x": 738,
       "y": 324,
       "summary": "A row in a dropdown with optional icons, checks, tooltips and submenus.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Button.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Button.lua#L21",
       "doc": "<p>DropButton is a <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_CheckButton\" target=\"_blank\" rel=\"noopener noreferrer\">checkbutton</a> class which inherits from <a href=\"#Clickable\" data-class=\"Clickable\">Clickable</a> and implements a single line of a <a href=\"#Dropdown\" data-class=\"Dropdown\">Dropdown</a> menu, styled after the native <code>UIDropDownMenuButtonTemplate</code>. It supports icons, check marks (including radio mode), tooltips and an expand arrow for submenus.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/DropButton.webp\" width=\"214\" height=\"32\" alt=\"Checked Show on minimap option with a submenu arrow\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetText (text)</code></dt><dd>Sets the line&#39;s text.</dd></div><div><dt><code>GetText</code></dt><dd>Returns the line&#39;s text.</dd></div><div><dt><code>SetIcon (icon)</code></dt><dd>Sets an icon, by file path or atlas.</dd></div><div><dt><code>GetIcon</code></dt><dd>Returns the line&#39;s current icon.</dd></div><div><dt><code>SetCheckable (checkable [,radio])</code></dt><dd>Shows/hides the check mark, optionally in radio mode.</dd></div><div><dt><code>IsCheckable</code></dt><dd>Returns whether the line is checkable, and whether it uses radio mode.</dd></div><div><dt><code>SetSublevel (children)</code></dt><dd>Creates a <a href=\"#Dropdown\" data-class=\"Dropdown\">Dropdown</a> submenu, opened to the right of the line. <code>children</code> is a function or list of lines.</dd></div><div><dt><code>SetFletched (arrow)</code></dt><dd>Shows/hides the expand arrow.</dd></div><div><dt><code>IsFletched</code></dt><dd>Returns whether the arrow is displayed.</dd></div><div><dt><code>SetLabel(text)</code></dt><dd>Alias for <code>SetText</code>.</dd></div><div><dt><code>GetLabel()</code></dt><dd>Alias for <code>GetText</code>.</dd></div></dl><h3>Info Table</h3>\n<p><code>DropButton</code> may be constructed from a table of options (as passed by <code>Dropdown:Add</code>). Recognized keys, mirroring the native <code>UIDropDownMenu</code> API: <code>text</code>, <code>value</code>, <code>icon</code>, <code>checked</code>, <code>notCheckable</code>, <code>isNotRadio</code>, <code>isTitle</code>, <code>disabled</code>, <code>hasArrow</code>, <code>menuTable</code>, <code>fontObject</code>, <code>func</code>, <code>tooltipTitle</code>, <code>tooltipText</code>.</p>\n<h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\n\nSushi.DropButton(menu, {\n  text = 'Salmon',\n  value = 'salmon',\n  notCheckable = true,\n  func = function()\n    print('Salmon ordered.')\n  end\n})\n</code></pre>\n<p>Rows request the full available width from Group layout; their natural width is measured from the label and indicators.</p>"
     },
     {
@@ -493,7 +493,7 @@ export default {
       "x": 919,
       "y": 250,
       "summary": "A reusable menu panel built on Group layout.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Dropdown.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Dropdown.lua#L20",
       "doc": "<p>Dropdown is a <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_Frame\" target=\"_blank\" rel=\"noopener noreferrer\">frame</a> class which inherits from <a href=\"#Group\" data-class=\"Group\">Group</a> and implements taint-free dropdown menus. It does <strong>not</strong> use the <code>UIDropDownMenu</code> API, hence it is safe to use in secure contexts.</p>\n<p>A <a href=\"#DropButton\" data-class=\"DropButton\">DropButton</a> creates a Dropdown for its submenu. Use <code>Dropdown:Toggle(parent)</code> to open a pooled, temporary menu that can close after mouse interaction ends, an outside click, or Escape. <a href=\"#DropChoice\" data-class=\"DropChoice\">DropChoice</a> uses Blizzard’s Menu API.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/Dropdown.webp\" width=\"162\" height=\"124\" alt=\"Minimum quality menu with Rare selected and a Filters submenu\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetChildren (children)</code></dt><dd>Accepts either an <code>OnChildren</code> handler, or a list of lines (tables) which are added automatically.</dd></div><div><dt><code>Add (line)</code></dt><dd>Adds a line to the menu. If <code>line</code> is a table with <code>text</code>, it generates a <a href=\"#DropButton\" data-class=\"DropButton\">DropButton</a> using it. If it is a list of tables without <code>text</code>, a nested submenu is generated.</dd></div><div><dt><code>Toggle (parent)</code></dt><dd>Class method: opens a dropdown anchored to <code>parent</code>, or closes the current one if it belongs to <code>parent</code>. Returns the new <a href=\"#Dropdown\" data-class=\"Dropdown\">Dropdown</a>.</dd></div><div><dt><code>Clear</code></dt><dd>Class method: closes and releases the current dropdown, if any.</dd></div></dl><h3>Line Tables</h3>\n<p>Lines may be provided as tables, mirroring the native <code>UIDropDownMenu</code> options. See <a href=\"#DropButton\" data-class=\"DropButton\">DropButton</a> for the list of supported keys.</p>\n<h3>Calls</h3><dl class=\"api-table\"><div><dt><code>None</code></dt><dd>This class does not emit any calls directly.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal m = Sushi.Dropdown\nlocal menu = m:Toggle(anchor)\n\nif menu then\n  menu:SetChildren {\n    {text = 'Salmon'},\n    {text = 'Grouper'}\n  }\nend\n</code></pre>\n"
     },
     {
@@ -508,7 +508,7 @@ export default {
       "x": 738,
       "y": 498,
       "summary": "A single-choice selector built with Blizzard’s Menu API.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Choice.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Choice.lua#L21",
       "doc": "<p>DropChoice is a <a href=\"https://warcraft.wiki.gg/wiki/Widget_API#Button\" target=\"_blank\" rel=\"noopener noreferrer\">button</a> class which inherits from <a href=\"#Labeled\" data-class=\"Labeled\">Labeled</a> and provides a single-choice dropdown, styled after the native <code>WowStyle1DropdownTemplate</code>. Clicking it opens a taint-free menu generated with the native <code>Menu</code> API.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/DropChoice.webp\" width=\"219\" height=\"70\" alt=\"Home port set to Ratchet\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>SetValue (value)</code></dt><dd>Sets which choice is selected, identified by its <code>key</code>.</dd></div><div><dt><code>GetValue</code></dt><dd>Returns the key of the currently selected choice.</dd></div><div><dt><code>AddChoices (key [,text] [,tip])</code></dt><dd>Adds a new choice identified by <code>key</code>. If <code>text</code> is not provided, <code>key</code> will be used as the display text. If <code>tip</code> is set, a mouse-hover tooltip will be provided for the choice.</dd></div><div><dt><code>AddChoices (choice)</code></dt><dd>Same as above, but using table form: <code>{key = ..., text = ..., tip = ...}</code>.</dd></div><div><dt><code>AddChoices (choices)</code></dt><dd>If a list of choices is provided, the object will register them all.</dd></div><div><dt><code>GetChoices</code></dt><dd>Returns the list of registered choices.</dd></div><div><dt><code>Add(...)</code></dt><dd>Alias for <code>AddChoices</code>.</dd></div></dl>\n<h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnValue(key)</code></dt><dd>Fires when the user selects a choice, with the selected key.</dd></div><div><dt><code>OnInput(key)</code></dt><dd>Fires after OnValue with the same key.</dd></div><div><dt><code>OnUpdate()</code></dt><dd>Fires after OnInput.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal menu = Sushi.DropChoice(\n  parent, 'Sushi', 'salmon'\n)\nmenu:SetPoint('CENTER')\nmenu:AddChoices('salmon', 'Salmon')\nmenu:AddChoices('none', 'None')\n\nmenu:SetCall('OnInput', function(_, key)\n  print('Choice:', key)\nend)\n</code></pre>\n"
     },
     {
@@ -523,7 +523,7 @@ export default {
       "x": 919,
       "y": 192,
       "summary": "Registers a panel in the in-game Settings interface.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/Options.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/Options.lua#L20",
       "doc": "<p>OptionsGroup is a <a href=\"https://warcraft.wiki.gg/wiki/UIOBJECT_Frame\" target=\"_blank\" rel=\"noopener noreferrer\">frame</a> class which inherits from <a href=\"#Group\" data-class=\"Group\">Group</a> and implements an entry in the in-game <strong>Settings</strong> panel, registered through the native <code>Settings</code> API. It is the recommended way to build addon settings screens with Sushi.</p>\n<p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/OptionsGroup.webp\" width=\"251\" height=\"233\" alt=\"Fishing Journal settings for catch details and map pin color\" loading=\"lazy\"></p>\n<h3>Methods</h3>\n<dl class=\"api-table\"><div><dt><code>Open</code></dt><dd>Opens the settings panel and selects this category.</dd></div><div><dt><code>SetTitle (title)</code></dt><dd>Sets the title displayed as a <a href=\"#Header\" data-class=\"Header\">Header</a> at the top of the group.</dd></div><div><dt><code>GetTitle</code></dt><dd>Returns the category title.</dd></div><div><dt><code>SetSubtitle (subtitle)</code></dt><dd>Sets the subtitle displayed below the title.</dd></div><div><dt><code>GetSubtitle</code></dt><dd>Returns the category subtitle.</dd></div><div><dt><code>SetFooter (footer)</code></dt><dd>Sets a small, disabled-font text displayed at the bottom right corner.</dd></div><div><dt><code>GetFooter</code></dt><dd>Returns the footer text.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnRefresh()</code></dt><dd>Fires when Blizzard Settings refreshes the panel.</dd></div><div><dt><code>OnDefaults()</code></dt><dd>Fires when Blizzard Settings requests a reset to defaults.</dd></div><div><dt><code>OnCancel()</code></dt><dd>Fires when Blizzard Settings cancels pending changes.</dd></div><div><dt><code>OnOkay()</code></dt><dd>Fires when Blizzard Settings commits pending changes.</dd></div></dl><h3>Example</h3>\n<pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal panel =\n  Sushi.OptionsGroup('My Addon')\npanel:SetChildren(function(g)\n  g:Add('Check', 'Show hints')\nend)\npanel:Open()\n</code></pre>\n<p>For a scrollable Settings panel, use <a href=\"#ScrollingOptions\" data-class=\"ScrollingOptions\">ScrollingOptions</a>.</p>"
     },
     {
@@ -538,7 +538,7 @@ export default {
       "x": 1100,
       "y": 76,
       "summary": "Registers a scrollable panel in the World of Warcraft Settings interface.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/ScrollingOptions.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/ScrollingOptions.lua#L21",
       "doc": "<p>ScrollingOptions inherits Scroll and shares category registration and navigation with OptionsGroup. The panel places its title above the scrolling content.</p><p class=\"widget-showcase\"><img class=\"widget-preview\" src=\"./widgets/ScrollingOptions.webp\" width=\"429\" height=\"276\" alt=\"Flight Planner with scrollable, expandable zone sections\" loading=\"lazy\"></p>\n<h3>Methods</h3><dl class=\"api-table\"><div><dt><code>ScrollingOptions(category, subcategory)</code></dt><dd>Registers a top-level category or a subcategory under an existing category.</dd></div><div><dt><code>SetTitle(title) / GetTitle()</code></dt><dd>Set or read the displayed panel title.</dd></div><div><dt><code>SetChildren(builder, force)</code></dt><dd>Registers the Group builder for the scrolling content.</dd></div><div><dt><code>Open()</code></dt><dd>Opens Settings and selects the panel’s category.</dd></div><div><dt><code>GetCategory(query)</code></dt><dd>Resolves a category by its object, name or contained frame.</dd></div></dl><h3>Calls</h3><dl class=\"api-table\"><div><dt><code>OnRefresh()</code></dt><dd>Fires when Blizzard Settings refreshes the panel.</dd></div><div><dt><code>OnDefaults()</code></dt><dd>Fires when Blizzard Settings requests a reset to defaults.</dd></div><div><dt><code>OnCancel()</code></dt><dd>Fires when Blizzard Settings cancels pending changes.</dd></div><div><dt><code>OnOkay()</code></dt><dd>Fires when Blizzard Settings commits pending changes.</dd></div></dl><p>These calls are wired by the shared Settings panel registration used by <code>ScrollingOptions</code>.</p><h3>Example</h3><pre><code class=\"language-lua\">local Sushi = LibStub('Sushi-3.3')\nlocal panel =\n  Sushi.ScrollingOptions('My Addon')\npanel:SetChildren(function(g)\n  g:Add('Check', 'Show hints')\nend)\npanel:Open()\n</code></pre>"
     }
   ],
@@ -549,7 +549,7 @@ export default {
       "to": "Base",
       "type": "inheritance",
       "description": "Callable inherits methods from Base and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Callable.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Callable.lua#L20",
       "method": "Base:NewSushi"
     },
     {
@@ -558,7 +558,7 @@ export default {
       "to": "Callable",
       "type": "inheritance",
       "description": "Tipped inherits methods from Callable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Tipped.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Tipped.lua#L20",
       "method": "Callable:NewSushi"
     },
     {
@@ -567,7 +567,7 @@ export default {
       "to": "Tipped",
       "type": "inheritance",
       "description": "Labeled inherits methods from Tipped and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Labeled.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/core/Labeled.lua#L20",
       "method": "Tipped:NewSushi"
     },
     {
@@ -576,7 +576,7 @@ export default {
       "to": "Tipped",
       "type": "inheritance",
       "description": "Clickable inherits methods from Tipped and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Clickable.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Clickable.lua#L20",
       "method": "Tipped:NewSushi"
     },
     {
@@ -585,7 +585,7 @@ export default {
       "to": "Clickable",
       "type": "inheritance",
       "description": "Card inherits methods from Clickable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Card.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Card.lua#L21",
       "method": "Clickable:NewSushi"
     },
     {
@@ -594,7 +594,7 @@ export default {
       "to": "Clickable",
       "type": "inheritance",
       "description": "TextedClickable inherits methods from Clickable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Texted.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Texted.lua#L20",
       "method": "Clickable:NewSushi"
     },
     {
@@ -603,7 +603,7 @@ export default {
       "to": "Clickable",
       "type": "inheritance",
       "description": "HelpButton inherits methods from Clickable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Help.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Help.lua#L20",
       "method": "Clickable:NewSushi"
     },
     {
@@ -612,7 +612,7 @@ export default {
       "to": "TextedClickable",
       "type": "inheritance",
       "description": "RedButton inherits methods from TextedClickable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Red.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Red.lua#L20",
       "method": "TextedClickable:NewSushi"
     },
     {
@@ -621,7 +621,7 @@ export default {
       "to": "RedButton",
       "type": "inheritance",
       "description": "GrayButton inherits methods from RedButton and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Gray.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Gray.lua#L20",
       "method": "RedButton:NewSushi"
     },
     {
@@ -630,7 +630,7 @@ export default {
       "to": "Clickable",
       "type": "inheritance",
       "description": "Header inherits methods from Clickable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Header.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Header.lua#L20",
       "method": "Clickable:NewSushi"
     },
     {
@@ -639,7 +639,7 @@ export default {
       "to": "Clickable",
       "type": "inheritance",
       "description": "ExpandHeader inherits methods from Clickable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/ExpandHeader.lua#L1",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/ExpandHeader.lua#L1",
       "method": "Clickable:NewSushi"
     },
     {
@@ -648,7 +648,7 @@ export default {
       "to": "TextedClickable",
       "type": "inheritance",
       "description": "OnyxButton inherits methods from TextedClickable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Onyx.lua#L1",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Onyx.lua#L1",
       "method": "TextedClickable:NewSushi"
     },
     {
@@ -657,7 +657,7 @@ export default {
       "to": "TextedClickable",
       "type": "inheritance",
       "description": "Check inherits methods from TextedClickable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Check.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Check.lua#L20",
       "method": "TextedClickable:NewSushi"
     },
     {
@@ -666,7 +666,7 @@ export default {
       "to": "Card",
       "type": "inheritance",
       "description": "CardCheck inherits methods from Card and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Card.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Card.lua#L21",
       "method": "Card:NewSushi"
     },
     {
@@ -675,7 +675,7 @@ export default {
       "to": "Check",
       "type": "inheritance",
       "description": "ExpandCheck inherits methods from Check and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Expand.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Expand.lua#L20",
       "method": "Check:NewSushi"
     },
     {
@@ -684,7 +684,7 @@ export default {
       "to": "Check",
       "type": "inheritance",
       "description": "IconCheck inherits methods from Check and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Icon.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Icon.lua#L21",
       "method": "Check:NewSushi"
     },
     {
@@ -693,7 +693,7 @@ export default {
       "to": "Labeled",
       "type": "inheritance",
       "description": "Editable inherits methods from Labeled and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Editable.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Editable.lua#L20",
       "method": "Labeled:NewSushi"
     },
     {
@@ -702,7 +702,7 @@ export default {
       "to": "Editable",
       "type": "inheritance",
       "description": "BoxEdit inherits methods from Editable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Box.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Box.lua#L20",
       "method": "Editable:NewSushi"
     },
     {
@@ -711,7 +711,7 @@ export default {
       "to": "Editable",
       "type": "inheritance",
       "description": "DarkEdit inherits methods from Editable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Dark.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Dark.lua#L20",
       "method": "Editable:NewSushi"
     },
     {
@@ -720,7 +720,7 @@ export default {
       "to": "Callable",
       "type": "inheritance",
       "description": "MoneyEdit inherits methods from Callable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Money.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/edits/Money.lua#L20",
       "method": "Callable:NewSushi"
     },
     {
@@ -729,7 +729,7 @@ export default {
       "to": "Tipped",
       "type": "inheritance",
       "description": "Canvas inherits methods from Tipped and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Canvas.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Canvas.lua#L20",
       "method": "Tipped:NewSushi"
     },
     {
@@ -738,7 +738,7 @@ export default {
       "to": "Labeled",
       "type": "inheritance",
       "description": "Keybinding inherits methods from Labeled and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Keybinding.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Keybinding.lua#L20",
       "method": "Labeled:NewSushi"
     },
     {
@@ -747,7 +747,7 @@ export default {
       "to": "TextedClickable",
       "type": "inheritance",
       "description": "ColorPicker inherits methods from TextedClickable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Color.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Color.lua#L20",
       "method": "TextedClickable:NewSushi"
     },
     {
@@ -756,7 +756,7 @@ export default {
       "to": "Callable",
       "type": "inheritance",
       "description": "Glowbox inherits methods from Callable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/GlowBox.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/GlowBox.lua#L21",
       "method": "Callable:NewSushi"
     },
     {
@@ -765,7 +765,7 @@ export default {
       "to": "Labeled",
       "type": "inheritance",
       "description": "Slider inherits methods from Labeled and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Slider.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Slider.lua#L21",
       "method": "Labeled:NewSushi"
     },
     {
@@ -774,7 +774,7 @@ export default {
       "to": "Canvas",
       "type": "inheritance",
       "description": "Group inherits methods from Canvas and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Group.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Group.lua#L21",
       "method": "Canvas:NewSushi"
     },
     {
@@ -783,7 +783,7 @@ export default {
       "to": "Group",
       "type": "inheritance",
       "description": "Scroll inherits methods from Group and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Scroll.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Scroll.lua#L21",
       "method": "Group:NewSushi"
     },
     {
@@ -792,7 +792,7 @@ export default {
       "to": "Group",
       "type": "inheritance",
       "description": "FauxScroll inherits methods from Group and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/FauxScroll.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/FauxScroll.lua#L20",
       "method": "Group:NewSushi"
     },
     {
@@ -801,7 +801,7 @@ export default {
       "to": "Group",
       "type": "inheritance",
       "description": "Popup inherits methods from Group and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L20",
       "method": "Group:NewSushi"
     },
     {
@@ -810,7 +810,7 @@ export default {
       "to": "Clickable",
       "type": "inheritance",
       "description": "DropButton inherits methods from Clickable and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Button.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Button.lua#L21",
       "method": "Clickable:NewSushi"
     },
     {
@@ -819,7 +819,7 @@ export default {
       "to": "Group",
       "type": "inheritance",
       "description": "Dropdown inherits methods from Group and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Dropdown.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Dropdown.lua#L20",
       "method": "Group:NewSushi"
     },
     {
@@ -828,7 +828,7 @@ export default {
       "to": "Labeled",
       "type": "inheritance",
       "description": "DropChoice inherits methods from Labeled and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Choice.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Choice.lua#L21",
       "method": "Labeled:NewSushi"
     },
     {
@@ -837,7 +837,7 @@ export default {
       "to": "Group",
       "type": "inheritance",
       "description": "OptionsGroup inherits methods from Group and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/Options.lua#L20",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/Options.lua#L20",
       "method": "Group:NewSushi"
     },
     {
@@ -846,7 +846,7 @@ export default {
       "to": "Scroll",
       "type": "inheritance",
       "description": "ScrollingOptions inherits methods from Scroll and can override or extend them.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/ScrollingOptions.lua#L21",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/ScrollingOptions.lua#L21",
       "method": "Scroll:NewSushi"
     },
     {
@@ -855,7 +855,7 @@ export default {
       "to": "DropButton",
       "type": "composition",
       "description": "Creates a DropButton for a menu row defined as an options table.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Dropdown.lua#L119",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Dropdown.lua#L119",
       "method": "Dropdown:Add",
       "route": "M919 278 C891.5 278 891.5 352 864 352"
     },
@@ -865,7 +865,7 @@ export default {
       "to": "Dropdown",
       "type": "composition",
       "description": "Creates and anchors the row’s submenu.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Button.lua#L139",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/drops/Button.lua#L139",
       "method": "DropButton:SetSublevel",
       "route": "M864 336 C891.5 336 891.5 262 919 262"
     },
@@ -875,7 +875,7 @@ export default {
       "to": "Header",
       "type": "composition",
       "description": "Builds the title and subtitle of the Settings panel.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/Options.lua#L37",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/Options.lua#L37",
       "method": "OptionsGroup:New",
       "route": "M919 212 C891.5 212 891.5 112 864 112"
     },
@@ -885,7 +885,7 @@ export default {
       "to": "Header",
       "type": "composition",
       "description": "Anchors the panel title above the scroll viewport.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/ScrollingOptions.lua#L30",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/ScrollingOptions.lua#L30",
       "method": "ScrollingOptions:New",
       "route": "M1100 96 C982.0 96 982.0 112 864 112"
     },
@@ -895,7 +895,7 @@ export default {
       "to": "OptionsGroup",
       "type": "composition",
       "description": "Reuses the Settings registration and navigation methods.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/ScrollingOptions.lua#L58",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/options/ScrollingOptions.lua#L58",
       "method": "ScrollingOptions:CreatePanel",
       "route": "M1100 96 C1072.5 96 1072.5 212 1045 212"
     },
@@ -905,7 +905,7 @@ export default {
       "to": "Header",
       "type": "composition",
       "description": "Displays the centered dialog message.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L168",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L168",
       "method": "Popup:Populate",
       "route": "M919 38 C891.5 38 891.5 112 864 112"
     },
@@ -915,7 +915,7 @@ export default {
       "to": "BoxEdit",
       "type": "composition",
       "description": "Creates an optional text input field.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L176",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L176",
       "method": "Popup:Populate",
       "route": "M1045 38 C1069 38 1069 618 1045 618"
     },
@@ -925,7 +925,7 @@ export default {
       "to": "MoneyEdit",
       "type": "composition",
       "description": "Creates an optional currency input field.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L181",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L181",
       "method": "Popup:Populate",
       "route": "M919 38 C710.5 38 710.5 290 502 290"
     },
@@ -935,7 +935,7 @@ export default {
       "to": "Group",
       "type": "composition",
       "description": "Lays out the dialog buttons inside a child group.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L186",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L186",
       "method": "Popup:Populate",
       "route": "M919 38 C891.5 38 891.5 54 864 54"
     },
@@ -945,7 +945,7 @@ export default {
       "to": "RedButton",
       "type": "composition",
       "description": "Creates the accept and cancel buttons.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L188",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L188",
       "method": "Popup:Populate",
       "route": "M1045 38 C1069 38 1069 444 1045 444"
     },
@@ -955,7 +955,7 @@ export default {
       "to": "Canvas",
       "type": "composition",
       "description": "Draws the item icon, name and optional stack count.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L204",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/groups/Popup.lua#L204",
       "method": "Popup:AddItem",
       "route": "M919 38 C801.0 38 801.0 110 683 110"
     },
@@ -965,7 +965,7 @@ export default {
       "to": "DarkEdit",
       "type": "composition",
       "description": "Displays and edits the slider’s numeric value.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Slider.lua#L41",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/misc/Slider.lua#L41",
       "method": "Slider:New",
       "route": "M864 634 C891.5 634 891.5 676 919 676"
     },
@@ -975,7 +975,7 @@ export default {
       "to": "Canvas",
       "type": "composition",
       "description": "Draws the card’s artwork and optional border.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Card.lua#L36",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/buttons/Card.lua#L36",
       "method": "Card:Construct",
       "route": "M738 286 C710.5 286 710.5 110 683 110"
     },
@@ -985,7 +985,7 @@ export default {
       "to": "Check",
       "type": "composition",
       "description": "Creates the indicator shown when the card is checked.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Card.lua#L39",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Card.lua#L39",
       "method": "CardCheck:ConstructIndicator",
       "route": "M1045 328 C1069 328 1069 560 1045 560"
     },
@@ -995,7 +995,7 @@ export default {
       "to": "Canvas",
       "type": "composition",
       "description": "Draws the checkbox icon.",
-      "source": "https://github.com/Jaliborc/Sushi-3.2/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Icon.lua#L26",
+      "source": "https://github.com/Jaliborc/Sushi/blob/e17932e7b61d02026ed50e4e16b11cbab424c0e7/classes/checks/Icon.lua#L26",
       "method": "IconCheck:Construct",
       "route": "M1100 530 C891.5 530 891.5 110 683 110"
     }
